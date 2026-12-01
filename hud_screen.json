@@ -1,0 +1,96 @@
+{
+  "namespace": "hud",
+
+  "je_boss_bar_image_base": {
+    "type": "image",
+    "size": ["100%", "100%"],
+    "clip_direction": "left",
+    "clip_pixelperfect": false,
+    "layer": 2
+  },
+
+  "boss_health_panel/progress_bar_for_collections": {
+    "controls": [
+      {
+        "empty_progress_bar@common.empty_progress_bar": {
+          "layer": 1
+        }
+      },
+      {
+        "bar_purple@hud.je_boss_bar_image_base": {
+          "texture": "textures/ui/boss_bar_purple",
+          "bindings": [
+            { "binding_name": "#boss_health_percentage", "binding_name_override": "#clip_ratio", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_name": "#bossName", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#bossName - '§9') = #bossName) or not ((#bossName - '§c') = #bossName) or not ((#bossName - '§a') = #bossName) or not ((#bossName - '§e') = #bossName) or not ((#bossName - '§d') = #bossName) or not ((#bossName - '§f') = #bossName))",
+              "target_property_name": "#has_custom_color"
+            },
+            { "binding_type": "view", "source_property_name": "(not #has_custom_color)", "target_property_name": "#visible" }
+          ]
+        }
+      },
+      {
+        "bar_pink@hud.je_boss_bar_image_base": {
+          "texture": "textures/ui/boss_bar_pink",
+          "bindings": [
+            { "binding_name": "#boss_health_percentage", "binding_name_override": "#clip_ratio", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_name": "#bossName", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_type": "view", "source_property_name": "(not ((#bossName - '§d') = #bossName))", "target_property_name": "#visible" }
+          ]
+        }
+      },
+      {
+        "bar_blue@hud.je_boss_bar_image_base": {
+          "texture": "textures/ui/boss_bar_blue",
+          "bindings": [
+            { "binding_name": "#boss_health_percentage", "binding_name_override": "#clip_ratio", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_name": "#bossName", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_type": "view", "source_property_name": "(not ((#bossName - '§9') = #bossName))", "target_property_name": "#visible" }
+          ]
+        }
+      },
+      {
+        "bar_red@hud.je_boss_bar_image_base": {
+          "texture": "textures/ui/boss_bar_red",
+          "bindings": [
+            { "binding_name": "#boss_health_percentage", "binding_name_override": "#clip_ratio", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_name": "#bossName", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_type": "view", "source_property_name": "(not ((#bossName - '§c') = #bossName))", "target_property_name": "#visible" }
+          ]
+        }
+      },
+      {
+        "bar_green@hud.je_boss_bar_image_base": {
+          "texture": "textures/ui/boss_bar_green",
+          "bindings": [
+            { "binding_name": "#boss_health_percentage", "binding_name_override": "#clip_ratio", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_name": "#bossName", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_type": "view", "source_property_name": "(not ((#bossName - '§a') = #bossName))", "target_property_name": "#visible" }
+          ]
+        }
+      },
+      {
+        "bar_yellow@hud.je_boss_bar_image_base": {
+          "texture": "textures/ui/boss_bar_yellow",
+          "bindings": [
+            { "binding_name": "#boss_health_percentage", "binding_name_override": "#clip_ratio", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_name": "#bossName", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_type": "view", "source_property_name": "(not ((#bossName - '§e') = #bossName))", "target_property_name": "#visible" }
+          ]
+        }
+      },
+      {
+        "bar_white@hud.je_boss_bar_image_base": {
+          "texture": "textures/ui/boss_bar_white",
+          "bindings": [
+            { "binding_name": "#boss_health_percentage", "binding_name_override": "#clip_ratio", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_name": "#bossName", "binding_type": "collection", "binding_collection_name": "boss_bars" },
+            { "binding_type": "view", "source_property_name": "(not ((#bossName - '§f') = #bossName))", "target_property_name": "#visible" }
+          ]
+        }
+      }
+    ]
+  }
+}
