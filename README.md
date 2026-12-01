@@ -141,5 +141,7 @@ Minecraft Java版限定の主要コマンド（`team`・`attribute`・`scoreboar
 - **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
 - 本アドオンは個人制作による非公式のファンメイドコンテンツであり、Mojang Studios および Microsoft とは一切関係ありません。
 
-### License
-- This project is licensed under the [MIT License](LICENSE).
+### License & Terms of Use
+- Copyright (c) 2026 [かど / Teen-386]. All Rights Reserved.
+- ワールドへの導入・配布ワールドへの組み込み・動画や配信での利用は自由です。
+- **自作発言、およびアドオン単体・改変データの無断再配布（二次配布）は禁止**とします。詳細は [LICENSE](LICENSE) をご確認ください。
