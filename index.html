@@ -2,240 +2,290 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>マイクラ統合版 4D着せ替え＆マント・エリトラ ジェネレーター</title>
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { background: #1e1e24; color: #f0f0f0; margin: 0; padding: 14px; }
-  .container { max-width: 900px; margin: 0 auto; }
-  h1 { font-size: 1.2rem; color: #4ade80; margin: 0 0 6px 0; }
-  p.desc { font-size: 0.82rem; color: #aaa; margin: 0 0 14px 0; }
-  .save-bar { background: #252532; border: 1px solid #3f3f52; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .save-bar select, .save-bar input[type="text"] { padding: 7px 8px; border-radius: 4px; border: 1px solid #444; background: #14141c; color: #fff; font-size: 0.82rem; }
-  .btn-save { background: #8b5cf6; color: #fff; border: none; padding: 7px 11px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
-  .btn-load { background: #0ea5e9; color: #fff; border: none; padding: 7px 11px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
-  .btn-reset { background: #ef4444; color: #fff; border: none; padding: 7px 11px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem; margin-left: auto; }
-  .autosave-badge { font-size: 0.74rem; color: #4ade80; background: #142e20; padding: 4px 8px; border-radius: 4px; }
-  .pack-settings { background: #2b2b36; padding: 12px; border-radius: 8px; margin-bottom: 14px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .pack-settings label { display: flex; flex-direction: column; font-size: 0.82rem; flex: 1; min-width: 180px; }
-  .pack-settings input { margin-top: 5px; padding: 7px; border-radius: 4px; border: 1px solid #444; background: #18181f; color: #fff; }
+  * { box-sizing: border-box; font-family: sans-serif; }
+  body { background: #1e1e24; color: #fff; margin: 0; padding: 14px; }
+  .box { max-width: 780px; margin: 0 auto; background: #2b2b36; padding: 14px; border-radius: 8px; }
+  h2 { margin: 0 0 10px; font-size: 1.1rem; color: #4ade80; }
   .tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
-  .tab { padding: 8px 11px; background: #2b2b36; border: 1px solid #444; color: #ccc; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+  .tab { padding: 8px 10px; background: #1e1e26; border: 1px solid #444; color: #ccc; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.78rem; }
   .tab.active { background: #4ade80; color: #111; border-color: #4ade80; }
-  .panel { background: #2b2b36; padding: 15px; border-radius: 8px; display: none; }
+  .panel { display: none; }
   .panel.active { display: block; }
-  .option-box { background: #23232e; border: 1px solid #4ade8055; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
-  .option-box label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: bold; color: #4ade80; font-size: 0.85rem; }
-  .option-box small { display: block; color: #aaa; margin-top: 4px; margin-left: 24px; font-size: 0.76rem; }
-  .slot { background: #1e1e26; border: 1px solid #3f3f4e; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .slot-num { font-weight: bold; color: #4ade80; width: 34px; font-size: 0.85rem; }
-  .slot input[type="text"] { padding: 6px; border-radius: 4px; border: 1px solid #444; background: #14141a; color: #fff; width: 140px; font-size: 0.82rem; }
-  .file-box { font-size: 0.76rem; background: #252530; padding: 5px 8px; border-radius: 4px; border: 1px dashed #555; }
-  .file-loaded { color: #38bdf8; font-weight: bold; display: block; margin-top: 2px; font-size: 0.72rem; }
-  .btn-del { background: #ef4444; color: #fff; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; margin-left: auto; font-size: 0.78rem; }
-  .btn-add { background: #3b82f6; color: #fff; border: none; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 4px; font-size: 0.84rem; }
-  .download-area { margin-top: 20px; text-align: center; }
-  .btn-dl { background: #4ade80; color: #111; border: none; padding: 14px 24px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; }
-  .status { margin-top: 10px; font-size: 0.85rem; color: #fbbf24; }
+  .opt-box { background: #23232e; border: 1px solid #4ade8055; padding: 10px; border-radius: 6px; margin-bottom: 10px; font-size: 0.82rem; color: #4ade80; }
+  .slot { background: #1e1e26; border: 1px solid #3f3f4e; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .slot input[type="text"] { padding: 6px; border-radius: 4px; border: 1px solid #444; background: #14141a; color: #fff; width: 140px; }
+  .fbox { font-size: 0.76rem; background: #252530; padding: 5px 8px; border-radius: 4px; border: 1px dashed #555; }
+  .ok { color: #38bdf8; font-weight: bold; display: block; font-size: 0.72rem; margin-top: 2px; }
+  .btn-add { background: #3b82f6; color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  .btn-del { background: #ef4444; color: #fff; border: none; padding: 6px 10px; border-radius: 4px; margin-left: auto; cursor: pointer; }
+  .btn-dl { background: #4ade80; color: #111; border: none; padding: 14px 24px; font-size: 1rem; font-weight: bold; border-radius: 8px; width: 100%; margin-top: 14px; cursor: pointer; }
+  #status { margin-top: 10px; color: #fbbf24; font-size: 0.85rem; text-align: center; }
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>マイクラ統合版 4D着せ替え＆マント・エリトラ ジェネレーター</h1>
-  <p class="desc">ローカルプレビュー完全対応（ES5互換・localStorage保存）。0個の部位は出力されません。</p>
-
-  <div class="save-bar">
-    <span class="autosave-badge" id="autosaveStatus">自動保存: 待機中</span>
-    <input type="text" id="saveName" placeholder="保存名（例: セットA）" style="width:130px;">
-    <button type="button" class="btn-save" onclick="saveNamedProject()">保存</button>
-    <select id="savedList"><option value="">-- 保存済 (0) --</option></select>
-    <button type="button" class="btn-load" onclick="loadNamedProject()">読込</button>
-    <button type="button" class="btn-del" style="margin-left:0;" onclick="deleteNamedProject()">削除</button>
-    <button type="button" class="btn-reset" onclick="resetAll()">全リセット</button>
+<div class="box">
+  <div style="background:#23232e;border:1px solid #3f3f52;padding:8px 10px;border-radius:6px;margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+    <span id="autoBadge" style="font-size:0.75rem;color:#4ade80;background:#142e20;padding:4px 8px;border-radius:4px;">自動保存: 待機中</span>
+    <input type="text" id="projName" placeholder="保存名 (例: セットA)" style="width:130px;padding:6px;border-radius:4px;border:1px solid #444;background:#14141a;color:#fff;font-size:0.8rem;">
+    <button type="button" onclick="saveProj()" style="background:#8b5cf6;color:#fff;border:none;padding:6px 10px;border-radius:4px;font-weight:bold;font-size:0.8rem;cursor:pointer;">保存</button>
+    <select id="projList" style="padding:6px;border-radius:4px;border:1px solid #444;background:#14141a;color:#fff;font-size:0.8rem;"><option value="">-- 保存済 (0) --</option></select>
+    <button type="button" onclick="loadProj()" style="background:#0ea5e9;color:#fff;border:none;padding:6px 10px;border-radius:4px;font-weight:bold;font-size:0.8rem;cursor:pointer;">読込</button>
+    <button type="button" onclick="delProj()" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:4px;font-weight:bold;font-size:0.8rem;cursor:pointer;">削除</button>
+    <button type="button" onclick="resetProj()" style="background:#64748b;color:#fff;border:none;padding:6px 10px;border-radius:4px;font-weight:bold;font-size:0.8rem;margin-left:auto;cursor:pointer;">全リセット</button>
   </div>
-
-  <div class="pack-settings">
-    <label>アドオン名
-      <input type="text" id="addonName" value="My 4D Wardrobe" oninput="triggerAutoSave()">
-    </label>
-    <label>メニューアイテム用アイコン (.png / 任意)
-      <input type="file" id="menuIcon" accept=".png,image/png" onchange="handleMenuIcon(this)">
-      <span class="file-loaded" id="menuIconName"></span>
-    </label>
+  <h2>マイクラ統合版 4D着せ替え＆マント・エリトラ ジェネレーター</h2>
+  <div style="background:#1e1e26;padding:10px;border-radius:6px;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:160px;">
+      <div style="font-size:0.78rem;color:#aaa;margin-bottom:4px;">パック名（RP / BP 共通）</div>
+      <input type="text" id="packName" value="My 4D Wardrobe" style="width:100%;padding:6px;border-radius:4px;border:1px solid #444;background:#14141a;color:#fff;">
+    </div>
+    <div style="flex:1;min-width:160px;">
+      <div style="font-size:0.78rem;color:#aaa;margin-bottom:4px;">パック説明文（任意）</div>
+      <input type="text" id="packDesc" value="4D着せ替えアドオン" style="width:100%;padding:6px;border-radius:4px;border:1px solid #444;background:#14141a;color:#fff;">
+    </div>
   </div>
-
+  <div style="background:#1e1e26;padding:10px;border-radius:6px;margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+    <input type="text" id="newCatLabel" placeholder="新部位名 (例: 肩アクセ)" style="flex:1;min-width:130px;padding:6px;border-radius:4px;border:1px solid #444;background:#14141a;color:#fff;">
+    <input type="text" id="newCatKey" placeholder="英語ID (例: shoulder)" style="flex:1;min-width:120px;padding:6px;border-radius:4px;border:1px solid #444;background:#14141a;color:#fff;">
+    <button type="button" class="btn-add" onclick="addCustomPart()">＋ 部位を追加</button>
+  </div>
   <div class="tabs" id="tabs"></div>
   <div id="panels"></div>
-
-  <div class="download-area">
-    <button type="button" class="btn-dl" onclick="generateAddon()">.mcaddon を生成してダウンロード</button>
-    <div class="status" id="status"></div>
-  </div>
+  <button type="button" class="btn-dl" onclick="dlFullAddon()">.mcaddon を生成してダウンロード</button>
+  <div id="status"></div>
 </div>
 <script>
-// --- ES5互換 自前ZIP（.mcaddon）ビルダー ---
-var crcTable = new Uint32Array(256);
-for (var ci = 0; ci !== 256; ci++) {
-  var cVal = ci;
-  for (var ck = 0; ck !== 8; ck++) {
-    cVal = (cVal & 1) ? (0xEDB88320 ^ (cVal >>> 1)) : (cVal >>> 1);
+function makeZip(files) {
+  var now = new Date();
+  var dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | (Math.floor(now.getSeconds() / 2) & 0x1f);
+  var dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0x0f) << 5) | (now.getDate() & 0x1f);
+
+  var tbl = new Uint32Array(256);
+  for (var n = 0; n !== 256; n++) {
+    var c = n;
+    for (var k = 0; k !== 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    tbl[n] = c >>> 0;
   }
-  crcTable[ci] = cVal;
+  function crc32(b) {
+    var c = 0xffffffff;
+    for (var i = 0; i !== b.length; i++) c = tbl[(c ^ b[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  var enc = new TextEncoder();
+  var parts = new Array(), dirs = new Array(), off = 0;
+  for (var i = 0; i !== files.length; i++) {
+    var f = files[i];
+    var nb = enc.encode(f.name);
+    var crc = crc32(f.data);
+    var h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true);
+    h.setUint16(10, dosTime, true); h.setUint16(12, dosDate, true);
+    h.setUint32(14, crc, true); h.setUint32(18, f.data.length, true);
+    h.setUint32(22, f.data.length, true); h.setUint16(26, nb.length, true);
+    parts.push(new Uint8Array(h.buffer), nb, f.data);
+
+    var d = new DataView(new ArrayBuffer(46));
+    d.setUint32(0, 0x02014b50, true); d.setUint16(4, 20, true); d.setUint16(6, 20, true);
+    d.setUint16(12, dosTime, true); d.setUint16(14, dosDate, true);
+    d.setUint32(16, crc, true); d.setUint32(20, f.data.length, true);
+    d.setUint32(24, f.data.length, true); d.setUint16(28, nb.length, true);
+    d.setUint32(42, off, true);
+    dirs.push(new Uint8Array(d.buffer), nb);
+    off += 30 + nb.length + f.data.length;
+  }
+  var dSize = 0;
+  for (var j = 0; j !== dirs.length; j++) dSize += dirs[j].length;
+  var e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true);
+  e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, dSize, true); e.setUint32(16, off, true);
+  return new Blob(parts.concat(dirs, new Array(new Uint8Array(e.buffer))), { type: "application/octet-stream" });
 }
 
-function calcCrc32(uint8) {
-  var crc = 0xFFFFFFFF;
-  for (var i = 0; i !== uint8.length; i++) {
-    crc = crcTable[(crc ^ uint8[i]) & 0xFF] ^ (crc >>> 8);
-  }
-  return (crc ^ 0xFFFFFFFF) >>> 0;
-}
-
-function strToUtf8Bytes(str) {
-  var utf8 = unescape(encodeURIComponent(str));
-  var arr = new Uint8Array(utf8.length);
-  for (var i = 0; i !== utf8.length; i++) {
-    arr[i] = utf8.charCodeAt(i);
-  }
-  return arr;
-}
-
-function b64ToBytes(b64) {
+function b64ToU8(b64) {
   var bin = atob(b64);
   var arr = new Uint8Array(bin.length);
-  for (var i = 0; i !== bin.length; i++) {
-    arr[i] = bin.charCodeAt(i);
-  }
+  for (var i = 0; i !== bin.length; i++) arr[i] = bin.charCodeAt(i);
   return arr;
 }
 
-function createZipBuilder() {
-  var files = new Array();
-  return {
-    addText: function(path, text) {
-      files.push({ path: path, data: strToUtf8Bytes(text) });
-    },
-    addBase64: function(path, b64) {
-      files.push({ path: path, data: b64ToBytes(b64) });
-    },
-    buildBlob: function() {
-      var localParts = new Array();
-      var centralParts = new Array();
-      var offset = 0;
-
-      for (var i = 0; i !== files.length; i++) {
-        var file = files.slice(i, i + 1).pop();
-        var nameBytes = strToUtf8Bytes(file.path);
-        var data = file.data;
-        var crc = calcCrc32(data);
-
-        var localHeader = new ArrayBuffer(30 + nameBytes.length);
-        var lv = new DataView(localHeader);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint16(10, 0, true);
-        lv.setUint16(12, 0x0021, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, data.length, true);
-        lv.setUint32(22, data.length, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
-        new Uint8Array(localHeader, 30).set(nameBytes);
-
-        localParts.push(localHeader);
-        localParts.push(data);
-
-        var centralHeader = new ArrayBuffer(46 + nameBytes.length);
-        var cv = new DataView(centralHeader);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, 0, true);
-        cv.setUint16(14, 0x0021, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, data.length, true);
-        cv.setUint32(24, data.length, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
-        new Uint8Array(centralHeader, 46).set(nameBytes);
-
-        centralParts.push(centralHeader);
-        offset += localHeader.byteLength + data.length;
-      }
-
-      var centralSize = 0;
-      for (var j = 0; j !== centralParts.length; j++) {
-        centralSize += centralParts.slice(j, j + 1).pop().byteLength;
-      }
-
-      var eocd = new ArrayBuffer(22);
-      var ev = new DataView(eocd);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, files.length, true);
-      ev.setUint16(10, files.length, true);
-      ev.setUint32(12, centralSize, true);
-      ev.setUint32(16, offset, true);
-      ev.setUint16(20, 0, true);
-
-      var allParts = localParts.concat(centralParts);
-      allParts.push(eocd);
-      return new Blob(allParts, { type: "application/zip" });
-    }
-  };
-}
-
-// --- カテゴリー定義とlocalStorage保存エンジン ---
-var CATEGORIES = new Array(
-  { key: "skin", label: "4Dスキン（本体）", prop: "custom:skin_id", score: "skin_id", geoPrefix: "geometry.custom_4d_", defaultZero: "通常スキン", needsGeo: true },
-  { key: "cape", label: "マント（Cape）", prop: "custom:cape_id", score: "cape_id", geoPrefix: null, defaultZero: "なし", needsGeo: false },
-  { key: "head", label: "頭上アクセ", prop: "custom:acc_head", score: "acc_head", geoPrefix: "geometry.custom_head_", defaultZero: "なし", needsGeo: true },
-  { key: "face", label: "顔アクセ", prop: "custom:acc_face", score: "acc_face", geoPrefix: "geometry.custom_face_", defaultZero: "なし", needsGeo: true },
-  { key: "back", label: "背中アクセ", prop: "custom:acc_back", score: "acc_back", geoPrefix: "geometry.custom_back_", defaultZero: "なし", needsGeo: true },
-  { key: "tail", label: "腰・尻尾アクセ", prop: "custom:acc_tail", score: "acc_tail", geoPrefix: "geometry.custom_tail_", defaultZero: "なし", needsGeo: true },
-  { key: "aura", label: "オーラ・ペット", prop: "custom:acc_aura", score: "acc_aura", geoPrefix: "geometry.custom_aura_", defaultZero: "なし", needsGeo: true }
+var CATS = new Array(
+  { key: "skin", label: "4Dスキン", prop: "custom:skin_id", score: "skin_id", geoPre: "geometry.custom_4d_", zero: "通常スキン", geo: true },
+  { key: "cape", label: "マント", prop: "custom:cape_id", score: "cape_id", geoPre: null, zero: "なし", geo: false },
+  { key: "head", label: "頭上アクセ", prop: "custom:acc_head", score: "acc_head", geoPre: "geometry.custom_head_", zero: "なし", geo: true },
+  { key: "face", label: "顔アクセ", prop: "custom:acc_face", score: "acc_face", geoPre: "geometry.custom_face_", zero: "なし", geo: true },
+  { key: "back", label: "背中アクセ", prop: "custom:acc_back", score: "acc_back", geoPre: "geometry.custom_back_", zero: "なし", geo: true },
+  { key: "tail", label: "腰・尻尾", prop: "custom:acc_tail", score: "acc_tail", geoPre: "geometry.custom_tail_", zero: "なし", geo: true },
+  { key: "aura", label: "オーラ", prop: "custom:acc_aura", score: "acc_aura", geoPre: "geometry.custom_aura_", zero: "なし", geo: true }
 );
 
 var state = {};
-var menuIconData = null;
-for (var cIdx = 0; cIdx !== CATEGORIES.length; cIdx++) {
-  state[CATEGORIES.slice(cIdx, cIdx + 1).pop().key] = new Array();
+for (var c = 0; c !== CATS.length; c++) state[CATS[c].key] = new Array();
+
+function getCat(key) {
+  for (var i = 0; i !== CATS.length; i++) if (CATS[i].key === key) return CATS[i];
+  return null;
+}
+function addCustomPart() {
+  var labelEl = document.getElementById("newCatLabel");
+  var keyEl = document.getElementById("newCatKey");
+  var label = (labelEl.value || "").trim();
+  var rawKey = (keyEl.value || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+  if (!label || !rawKey) {
+    alert("新部位名（例: 肩アクセ）と半角英数字ID（例: shoulder）の両方を入力してください。");
+    return;
+  }
+  if (getCat(rawKey)) {
+    alert("その英語IDはすでに存在します。別のIDにしてください。");
+    return;
+  }
+  CATS.push({
+    key: rawKey,
+    label: label,
+    prop: "custom:acc_" + rawKey,
+    score: "acc_" + rawKey,
+    geoPre: "geometry.custom_" + rawKey + "_",
+    zero: "なし",
+    geo: true
+  });
+  state[rawKey] = new Array();
+  labelEl.value = "";
+  keyEl.value = "";
+  document.getElementById("tabs").innerHTML = "";
+  document.getElementById("panels").innerHTML = "";
+  initTabs();
+  for (var i = 0; i !== CATS.length; i++) renderSlots(CATS[i].key);
 }
 
-var AUTOSAVE_KEY = "mcbe_4d_wardrobe_auto_v1";
-var PROJECTS_KEY = "mcbe_4d_wardrobe_projs_v1";
+function initTabs() {
+  var tWrap = document.getElementById("tabs");
+  var pWrap = document.getElementById("panels");
+  for (var i = 0; i !== CATS.length; i++) {
+    (function(cat, idx) {
+      var b = document.createElement("button");
+      b.type = "button"; b.id = "tab-" + cat.key;
+      b.className = "tab" + (idx === 0 ? " active" : "");
+      b.textContent = cat.label + " (0)";
+      b.onclick = function() {
+        var ts = document.querySelectorAll(".tab"), ps = document.querySelectorAll(".panel");
+        for (var x = 0; x !== ts.length; x++) ts[x].classList.remove("active");
+        for (var y = 0; y !== ps.length; y++) ps[y].classList.remove("active");
+        document.getElementById("tab-" + cat.key).classList.add("active");
+        document.getElementById("panel-" + cat.key).classList.add("active");
+      };
+      tWrap.appendChild(b);
 
-function buildSnapshot(id, title) {
-  var elytraEl = document.getElementById("syncElytra");
+      var p = document.createElement("div");
+      p.id = "panel-" + cat.key;
+      p.className = "panel" + (idx === 0 ? " active" : "");
+      var opt = (cat.key === "cape") ? "<div class='opt-box'><label><input type='checkbox' id='syncElytra' checked> エリトラ（Elytra）の見た目もマントに合わせて変更する</label></div>" : "";
+      p.innerHTML = opt + "<div id='list-" + cat.key + "'></div><button type='button' class='btn-add' onclick='addSlot(\"" + cat.key + "\")'>＋ " + cat.label + " を追加</button>";
+      pWrap.appendChild(p);
+    })(CATS[i], i);
+  }
+}
+
+function addSlot(key) {
+  var cat = getCat(key);
+  state[key].push({ name: cat.label + " " + (state[key].length + 1), skinType: "4d", geoName: "", geoText: "", pngName: "", pngB64: "" });
+  renderSlots(key);
+  autoSave();
+}
+
+function delSlot(key, idx) {
+  state[key].splice(idx, 1);
+  renderSlots(key);
+  autoSave();
+}
+
+function setSkinType(idx, val) {
+  if (state["skin"][idx]) {
+    state["skin"][idx].skinType = val;
+    renderSlots("skin");
+    autoSave();
+  }
+}
+
+function loadGeo(key, idx, input) {
+  var file = input.files.item(0);
+  if (!file) return;
+  var r = new FileReader();
+  r.onload = function(e) { state[key][idx].geoName = file.name; state[key][idx].geoText = e.target.result; renderSlots(key); autoSave(); };
+  r.readAsText(file);
+}
+
+function loadPng(key, idx, input) {
+  var file = input.files.item(0);
+  if (!file) return;
+  var r = new FileReader();
+  r.onload = function(e) { state[key][idx].pngName = file.name; state[key][idx].pngB64 = e.target.result.split(",").pop(); renderSlots(key); autoSave(); };
+  r.readAsDataURL(file);
+}
+
+function renderSlots(key) {
+  var cat = getCat(key);
+  var wrap = document.getElementById("list-" + key);
+  wrap.innerHTML = "";
+  for (var i = 0; i !== state[key].length; i++) {
+    var s = state[key][i];
+    var div = document.createElement("div");
+    div.className = "slot";
+    var st = s.skinType || "4d";
+    var typeBox = "";
+    if (key === "skin") {
+      typeBox =
+        "<select onchange='setSkinType(" + i + ",this.value)' style='padding:5px;border-radius:4px;border:1px solid #444;background:#14141a;color:#fff;font-size:0.78rem;'>" +
+          "<option value='4d'" + (st === "4d" ? " selected" : "") + ">4Dスキン(モデル+画像)</option>" +
+          "<option value='normal'" + (st === "normal" ? " selected" : "") + ">普通スキン(画像のみ)</option>" +
+          "<option value='slim'" + (st === "slim" ? " selected" : "") + ">普通スキン(スリム腕)</option>" +
+        "</select>";
+    }
+    var needGeo = cat.geo && !(key === "skin" && (st === "normal" || st === "slim"));
+    var geoBox = needGeo
+      ? "<div class='fbox'>モデル(.geo.json): <input type='file' accept='.json,application/json' onchange='loadGeo(\"" + key + "\"," + i + ",this)'>" + (s.geoName ? "<span class='ok'>" + s.geoName + "</span>" : "") + "</div>"
+      : "";
+    var pngLbl = (key === "cape") ? "マント/エリトラ(64x32 .png)" : "画像(.png)";
+    div.innerHTML =
+      "<strong>#" + (i + 1) + "</strong>" +
+      typeBox +
+      "<input type='text' value='" + s.name + "' oninput='state[\"" + key + "\"][" + i + "].name=this.value;autoSave();'>" +
+      geoBox +
+      "<div class='fbox'>" + pngLbl + ": <input type='file' accept='.png,image/png' onchange='loadPng(\"" + key + "\"," + i + ",this)'>" + (s.pngName ? "<span class='ok'>" + s.pngName + "</span>" : "") + "</div>" +
+      "<button type='button' class='btn-del' onclick='delSlot(\"" + key + "\"," + i + ")'>削除</button>";
+    wrap.appendChild(div);
+  }
+  document.getElementById("tab-" + key).textContent = cat.label + " (" + state[key].length + ")";
+}
+
+var AUTO_KEY = "mcbe_4d_auto_v2";
+var LIST_KEY = "mcbe_4d_list_v2";
+var saveTimer = null;
+
+function makeSnap(id, title) {
+  var pn = document.getElementById("packName");
+  var pd = document.getElementById("packDesc");
+  var se = document.getElementById("syncElytra");
   return {
     id: id,
     title: title,
-    updatedAt: Date.now(),
-    addonName: document.getElementById("addonName").value,
-    syncElytra: elytraEl ? elytraEl.checked : true,
-    menuIconData: menuIconData,
+    packName: pn ? pn.value : "My 4D Wardrobe",
+    packDesc: pd ? pd.value : "4D着せ替えアドオン",
+    syncElytra: se ? se.checked : true,
+    cats: JSON.parse(JSON.stringify(CATS)),
     state: JSON.parse(JSON.stringify(state))
   };
 }
 
-var autoSaveTimer = null;
-function triggerAutoSave() {
-  var badge = document.getElementById("autosaveStatus");
+function autoSave() {
+  var badge = document.getElementById("autoBadge");
   if (badge) badge.textContent = "保存中...";
-  clearTimeout(autoSaveTimer);
-  autoSaveTimer = setTimeout(function() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function() {
     try {
-      localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(buildSnapshot("__auto__", "自動保存")));
+      localStorage.setItem(AUTO_KEY, JSON.stringify(makeSnap("auto", "自動保存")));
       if (badge) badge.textContent = "自動保存済 ✓";
     } catch (e) {
       if (badge) badge.textContent = "容量上限(画像多め)";
@@ -243,454 +293,245 @@ function triggerAutoSave() {
   }, 400);
 }
 
-function getSavedProjects() {
+function getProjList() {
   try {
-    var raw = localStorage.getItem(PROJECTS_KEY);
-    var parsed = raw ? JSON.parse(raw) : new Array();
-    return Array.isArray(parsed) ? parsed : new Array();
-  } catch (e) {
-    return new Array();
+    var raw = localStorage.getItem(LIST_KEY);
+    var arr = raw ? JSON.parse(raw) : new Array();
+    return Array.isArray(arr) ? arr : new Array();
+  } catch (e) { return new Array(); }
+}
+
+function refreshProjSelect() {
+  var arr = getProjList();
+  var sel = document.getElementById("projList");
+  if (!sel) return;
+  sel.innerHTML = "<option value=''>-- 保存済 (" + arr.length + ") --</option>";
+  for (var i = 0; i !== arr.length; i++) {
+    var o = document.createElement("option");
+    o.value = arr[i].id;
+    o.textContent = arr[i].title;
+    sel.appendChild(o);
   }
 }
 
-function saveNamedProject() {
-  var input = document.getElementById("saveName");
-  var title = input.value.trim();
-  if (!title) {
-    alert("保存名を入力してください（例：セットA）");
-    return;
-  }
+function saveProj() {
+  var inp = document.getElementById("projName");
+  var title = (inp.value || "").trim();
+  if (!title) { alert("保存名を入力してください"); return; }
   try {
-    var list = getSavedProjects();
-    list.unshift(buildSnapshot("proj_" + Date.now(), title));
-    localStorage.setItem(PROJECTS_KEY, JSON.stringify(list));
-    input.value = "";
-    refreshSavedList();
+    var arr = getProjList();
+    arr.unshift(makeSnap("p_" + Date.now(), title));
+    localStorage.setItem(LIST_KEY, JSON.stringify(arr));
+    inp.value = "";
+    refreshProjSelect();
     document.getElementById("status").textContent = "「" + title + "」を保存しました！";
   } catch (e) {
     alert("保存容量の上限を超えました。不要な保存データを削除してください。");
   }
 }
 
-function refreshSavedList() {
-  var list = getSavedProjects();
-  var select = document.getElementById("savedList");
-  select.innerHTML = '<option value="">-- 保存済 (' + list.length + ') --</option>';
-  for (var i = 0; i !== list.length; i++) {
-    var proj = list.slice(i, i + 1).pop();
-    var opt = document.createElement("option");
-    opt.value = proj.id;
-    opt.textContent = proj.title;
-    select.appendChild(opt);
+function applySnap(d) {
+  if (!d) return;
+  var pn = document.getElementById("packName");
+  var pd = document.getElementById("packDesc");
+  if (pn) pn.value = d.packName || "My 4D Wardrobe";
+  if (pd) pd.value = d.packDesc || "4D着せ替えアドオン";
+  if (Array.isArray(d.cats) && d.cats.length > 0) CATS = d.cats;
+  state = {};
+  for (var i = 0; i !== CATS.length; i++) {
+    var k = CATS[i].key;
+    state[k] = (d.state && Array.isArray(d.state[k])) ? d.state[k] : new Array();
   }
+  document.getElementById("tabs").innerHTML = "";
+  document.getElementById("panels").innerHTML = "";
+  initTabs();
+  var se = document.getElementById("syncElytra");
+  if (se) se.checked = (d.syncElytra !== undefined) ? d.syncElytra : true;
+  for (var j = 0; j !== CATS.length; j++) renderSlots(CATS[j].key);
 }
 
-function loadNamedProject() {
-  var id = document.getElementById("savedList").value;
+function loadProj() {
+  var id = document.getElementById("projList").value;
   if (!id) return;
-  var list = getSavedProjects();
-  for (var i = 0; i !== list.length; i++) {
-    var proj = list.slice(i, i + 1).pop();
-    if (proj.id === id) {
-      applySnapshot(proj);
-      triggerAutoSave();
-      document.getElementById("status").textContent = "「" + proj.title + "」を読み込みました！";
+  var arr = getProjList();
+  for (var i = 0; i !== arr.length; i++) {
+    if (arr[i].id === id) {
+      applySnap(arr[i]);
+      autoSave();
+      document.getElementById("status").textContent = "「" + arr[i].title + "」を読み込みました！";
       return;
     }
   }
 }
 
-function deleteNamedProject() {
-  var id = document.getElementById("savedList").value;
-  if (!id) return;
-  if (!confirm("選択中の保存データを削除しますか？")) return;
-  var list = getSavedProjects();
-  var nextList = new Array();
-  for (var i = 0; i !== list.length; i++) {
-    var proj = list.slice(i, i + 1).pop();
-    if (proj.id !== id) nextList.push(proj);
-  }
-  localStorage.setItem(PROJECTS_KEY, JSON.stringify(nextList));
-  refreshSavedList();
+function delProj() {
+  var id = document.getElementById("projList").value;
+  if (!id || !confirm("選択中の保存データを削除しますか？")) return;
+  var arr = getProjList(), next = new Array();
+  for (var i = 0; i !== arr.length; i++) if (arr[i].id !== id) next.push(arr[i]);
+  localStorage.setItem(LIST_KEY, JSON.stringify(next));
+  refreshProjSelect();
   document.getElementById("status").textContent = "保存データを削除しました。";
 }
 
-function applySnapshot(data) {
-  document.getElementById("addonName").value = data.addonName || "My 4D Wardrobe";
-  var elytraChk = document.getElementById("syncElytra");
-  if (elytraChk) elytraChk.checked = (data.syncElytra !== undefined) ? data.syncElytra : true;
-
-  menuIconData = data.menuIconData || null;
-  document.getElementById("menuIconName").textContent = menuIconData ? ("読込済: " + menuIconData.name) : "";
-
-  for (var i = 0; i !== CATEGORIES.length; i++) {
-    var key = CATEGORIES.slice(i, i + 1).pop().key;
-    state[key] = (data.state && Array.isArray(data.state[key])) ? data.state[key] : new Array();
-    renderSlots(key);
-  }
+function resetProj() {
+  if (!confirm("現在編集中のスロットと追加部位をすべてリセットしますか？")) return;
+  try { localStorage.removeItem(AUTO_KEY); } catch (e) {}
+  location.reload();
 }
 
-function resetAll() {
-  if (!confirm("現在編集中のスロットと設定をすべてリセットしますか？\n※「保存」したデータは消えません。")) return;
-  try { localStorage.removeItem(AUTOSAVE_KEY); } catch (e) {}
-  document.getElementById("addonName").value = "My 4D Wardrobe";
-  var elytraChk = document.getElementById("syncElytra");
-  if (elytraChk) elytraChk.checked = true;
-  document.getElementById("menuIcon").value = "";
-  document.getElementById("menuIconName").textContent = "";
-  menuIconData = null;
-  for (var i = 0; i !== CATEGORIES.length; i++) {
-    var key = CATEGORIES.slice(i, i + 1).pop().key;
-    state[key] = new Array();
-    renderSlots(key);
-  }
-  document.getElementById("autosaveStatus").textContent = "リセット済";
-  document.getElementById("status").textContent = "すべてのスロットをリセットしました。";
-}
-// --- UI構築・ファイル選択処理（ES5互換） ---
-function findCategory(key) {
-  for (var i = 0; i !== CATEGORIES.length; i++) {
-    var c = CATEGORIES.slice(i, i + 1).pop();
-    if (c.key === key) return c;
-  }
-  return null;
-}
-
-function initUI() {
-  var tabsEl = document.getElementById("tabs");
-  var panelsEl = document.getElementById("panels");
-
-  for (var i = 0; i !== CATEGORIES.length; i++) {
-    (function(cat, idx) {
-      var tab = document.createElement("button");
-      tab.type = "button";
-      tab.className = "tab" + (idx === 0 ? " active" : "");
-      tab.id = "tab-" + cat.key;
-      tab.textContent = cat.label + " (0)";
-      tab.onclick = function() { switchTab(cat.key); };
-      tabsEl.appendChild(tab);
-
-      var panel = document.createElement("div");
-      panel.className = "panel" + (idx === 0 ? " active" : "");
-      panel.id = "panel-" + cat.key;
-
-      var extraHtml = "";
-      if (cat.key === "cape") {
-        extraHtml =
-          '<div class="option-box">' +
-            '<label><input type="checkbox" id="syncElytra" checked onchange="triggerAutoSave()"> エリトラ（Elytra）の見た目もマントに合わせて変更する</label>' +
-            '<small>ONにすると、マントを選んだ状態でエリトラを装備した際に同じテクスチャ（64x32規格）がエリトラにも反映されます。</small>' +
-          '</div>';
-      }
-
-      panel.innerHTML =
-        extraHtml +
-        '<div id="list-' + cat.key + '"></div>' +
-        '<button type="button" class="btn-add" onclick="addSlot(\'' + cat.key + '\')">＋ ' + cat.label + ' を追加</button>';
-      panelsEl.appendChild(panel);
-    })(CATEGORIES.slice(i, i + 1).pop(), i);
-  }
-
-  refreshSavedList();
-
+function initStorage() {
+  refreshProjSelect();
   try {
-    var autoRaw = localStorage.getItem(AUTOSAVE_KEY);
-    if (autoRaw) {
-      var autoData = JSON.parse(autoRaw);
-      if (autoData && autoData.state) {
-        applySnapshot(autoData);
-        document.getElementById("autosaveStatus").textContent = "前回復元済 ✓";
-      }
+    var raw = localStorage.getItem(AUTO_KEY);
+    if (raw) {
+      applySnap(JSON.parse(raw));
+      var badge = document.getElementById("autoBadge");
+      if (badge) badge.textContent = "前回復元済 ✓";
     }
   } catch (e) {}
 }
 
-function switchTab(key) {
-  var tabs = document.querySelectorAll(".tab");
-  var panels = document.querySelectorAll(".panel");
-  for (var i = 0; i !== tabs.length; i++) tabs[i].classList.remove("active");
-  for (var j = 0; j !== panels.length; j++) panels[j].classList.remove("active");
-  document.getElementById("tab-" + key).classList.add("active");
-  document.getElementById("panel-" + key).classList.add("active");
-}
-
-function addSlot(key) {
-  var cat = findCategory(key);
-  var num = state[key].length + 1;
-  state[key].push({
-    name: cat.label + " " + num,
-    geoName: null,
-    geoText: null,
-    pngName: null,
-    pngB64: null
-  });
-  renderSlots(key);
-  triggerAutoSave();
-}
-
-function removeSlot(key, index) {
-  state[key].splice(index, 1);
-  renderSlots(key);
-  triggerAutoSave();
-}
-
-function handleMenuIcon(input) {
-  var file = input.files.item(0);
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    var dataUrl = e.target.result;
-    var b64 = dataUrl.split(",").pop();
-    menuIconData = { name: file.name, b64: b64 };
-    document.getElementById("menuIconName").textContent = "読込済: " + file.name;
-    triggerAutoSave();
-  };
-  reader.readAsDataURL(file);
-}
-
-function handleGeoFile(key, idx, input) {
-  var file = input.files.item(0);
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    var target = state[key].slice(idx, idx + 1).pop();
-    if (target) {
-      target.geoName = file.name;
-      target.geoText = e.target.result;
-      renderSlots(key);
-      triggerAutoSave();
-    }
-  };
-  reader.readAsText(file);
-}
-
-function handlePngFile(key, idx, input) {
-  var file = input.files.item(0);
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    var dataUrl = e.target.result;
-    var b64 = dataUrl.split(",").pop();
-    var target = state[key].slice(idx, idx + 1).pop();
-    if (target) {
-      target.pngName = file.name;
-      target.pngB64 = b64;
-      renderSlots(key);
-      triggerAutoSave();
-    }
-  };
-  reader.readAsDataURL(file);
-}
-
-function updateSlotName(key, idx, val) {
-  var target = state[key].slice(idx, idx + 1).pop();
-  if (target) {
-    target.name = val;
-    triggerAutoSave();
-  }
-}
-
-function renderSlots(key) {
-  var cat = findCategory(key);
-  var listEl = document.getElementById("list-" + key);
-  listEl.innerHTML = "";
-
-  for (var idx = 0; idx !== state[key].length; idx++) {
-    var item = state[key].slice(idx, idx + 1).pop();
-    var num = idx + 1;
-    var div = document.createElement("div");
-    div.className = "slot";
-
-    var geoStatus = item.geoName ? ('<span class="file-loaded">読込済: ' + item.geoName + '</span>') : "";
-    var pngStatus = item.pngName ? ('<span class="file-loaded">読込済: ' + item.pngName + '</span>') : "";
-
-    var geoInputHtml = cat.needsGeo
-      ? ('<div class="file-box">モデル(.geo.json): <input type="file" accept=".json,application/json" onchange="handleGeoFile(\'' + key + '\', ' + idx + ', this)">' + geoStatus + '</div>')
-      : "";
-    var texLabel = (cat.key === "cape") ? "マント/エリトラ画像(64x32 .png)" : "画像(.png)";
-
-    div.innerHTML =
-      '<span class="slot-num">#' + num + '</span>' +
-      '<input type="text" value="' + item.name + '" placeholder="表示名" oninput="updateSlotName(\'' + key + '\', ' + idx + ', this.value)">' +
-      geoInputHtml +
-      '<div class="file-box">' + texLabel + ': <input type="file" accept=".png,image/png" onchange="handlePngFile(\'' + key + '\', ' + idx + ', this)">' + pngStatus + '</div>' +
-      '<button type="button" class="btn-del" onclick="removeSlot(\'' + key + '\', ' + idx + ')">削除</button>';
-    listEl.appendChild(div);
-  }
-
-  document.getElementById("tab-" + key).textContent = cat.label + " (" + state[key].length + ")";
-}
-// --- アドオン生成エンジン（ES5完全互換版） ---
-function generateUUID() {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-    var r = Math.random() * 16 | 0;
-    var v = (c === 'x') ? r : (r & 0x3 | 0x8);
-    return v.toString(16);
-  });
-}
-
-var DUMMY_PNG_B64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==";
-
-function createDummyGeo(identifier) {
+function makeDummyGeo(id) {
   return JSON.stringify({
     format_version: "1.12.0",
-    "minecraft:geometry": new Array({
-      description: { identifier: identifier, texture_width: 64, texture_height: 64 },
-      bones: new Array({ name: "body", pivot: new Array(0, 0, 0) })
-    })
+    "minecraft:geometry": new Array({ description: { identifier: id, texture_width: 64, texture_height: 64 }, bones: new Array({ name: "body", pivot: new Array(0, 0, 0) }) })
   }, null, 2);
 }
 
-function generateAddon() {
-  var status = document.getElementById("status");
-  var totalCount = 0;
-  for (var c = 0; c !== CATEGORIES.length; c++) {
-    totalCount += state[CATEGORIES.slice(c, c + 1).pop().key].length;
+function makeRc(ctrl, prop, geoArr, texArr, mat) {
+  var def = {};
+  var body = {
+    arrays: { textures: { "Array.texs": texArr } },
+    materials: new Array({ "*": mat || "Material.default" }),
+    textures: new Array("Array.texs[query.property('" + prop + "')]")
+  };
+  if (geoArr) {
+    body.arrays.geometries = { "Array.geos": geoArr };
+    body.geometry = "Array.geos[query.property('" + prop + "')]";
+  } else {
+    body.geometry = "Geometry.cape";
   }
+  def[ctrl] = body;
+  return JSON.stringify({ format_version: "1.10.0", render_controllers: def }, null, 2);
+}
 
-  if (totalCount === 0) {
-    status.textContent = "⚠️ 少なくとも1つの部位にスロットを追加してください（すべて0個のため生成できません）。";
-    return;
-  }
-
-  status.textContent = "生成中...";
+function dlFullAddon() {
+  var st = document.getElementById("status");
+  var total = 0;
+  for (var t = 0; t !== CATS.length; t++) total += state[CATS[t].key].length;
+  if (total === 0) { st.textContent = "いずれかの部位に1つ以上スロットを追加してください"; return; }
 
   try {
-    var zip = createZipBuilder();
-    var addonName = document.getElementById("addonName").value || "My 4D Wardrobe";
-    var elytraEl = document.getElementById("syncElytra");
-    var syncElytra = elytraEl ? elytraEl.checked : false;
+    var enc = new TextEncoder();
+    var files = new Array();
+    function addTxt(p, txt) { files.push({ name: p, data: enc.encode(txt) }); }
+    function addPng(p, b64) { files.push({ name: p, data: b64ToU8(b64) }); }
 
-    var rpPrefix = "4d_wardrobe_RP/";
-    var bpPrefix = "4d_wardrobe_BP/";
+    function genUUID() {
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c) {
+        var r = Math.random() * 16 | 0;
+        var v = (c === "x") ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
 
-    var rpHeaderUUID = generateUUID();
-    var bpHeaderUUID = generateUUID();
-    var ver100 = new Array(1, 0, 0);
-    var engineVer = new Array(1, 21, 50);
+    var pName = (document.getElementById("packName").value || "My 4D Wardrobe").trim();
+    var pDesc = (document.getElementById("packDesc").value || "4D着せ替えアドオン").trim();
+    var rp = "4d_wardrobe_RP/", bp = "4d_wardrobe_BP/";
+    var rpId = genUUID();
+    var bpId = genUUID();
+    var ver = new Array(1, 0, 0), eng = new Array(1, 21, 50);
+    var dummy = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==";
 
-    zip.addText(rpPrefix + "manifest.json", JSON.stringify({
+    addTxt(rp + "manifest.json", JSON.stringify({
       format_version: 2,
-      header: { name: addonName + " RP", description: "4D着せ替えリソースパック", uuid: rpHeaderUUID, version: ver100, min_engine_version: engineVer },
-      modules: new Array({ type: "resources", uuid: generateUUID(), version: ver100 })
+      header: { name: pName + " RP", description: pDesc, uuid: rpId, version: ver, min_engine_version: eng },
+      modules: new Array({ type: "resources", uuid: genUUID(), version: ver })
     }, null, 2));
 
-    zip.addText(bpPrefix + "manifest.json", JSON.stringify({
+    addTxt(bp + "manifest.json", JSON.stringify({
       format_version: 2,
-      header: { name: addonName + " BP", description: "4D着せ替えビヘイビアパック", uuid: bpHeaderUUID, version: ver100, min_engine_version: engineVer },
+      header: { name: pName + " BP", description: pDesc, uuid: bpId, version: ver, min_engine_version: eng },
       modules: new Array(
-        { type: "data", uuid: generateUUID(), version: ver100 },
-        { type: "script", language: "javascript", uuid: generateUUID(), entry: "scripts/main.js", version: ver100 }
+        { type: "data", uuid: genUUID(), version: ver },
+        { type: "script", language: "javascript", uuid: genUUID(), entry: "scripts/main.js", version: ver }
       ),
       dependencies: new Array(
-        { uuid: rpHeaderUUID, version: ver100 },
-        { module_name: "@minecraft/server", version: "1.17.0" },
-        { module_name: "@minecraft/server-ui", version: "1.3.0" }
+        { uuid: rpId, version: ver },
+        { module_name: "@minecraft/server", version: "beta" },
+        { module_name: "@minecraft/server-ui", version: "beta" }
       )
     }, null, 2));
 
-    var iconB64 = (menuIconData && menuIconData.b64) ? menuIconData.b64 : DUMMY_PNG_B64;
-    zip.addBase64(rpPrefix + "textures/items/wardrobe_icon.png", iconB64);
-    zip.addBase64(rpPrefix + "pack_icon.png", iconB64);
-    zip.addBase64(bpPrefix + "pack_icon.png", iconB64);
-
-    zip.addText(rpPrefix + "textures/item_texture.json", JSON.stringify({
-      resource_pack_name: "4d_wardrobe_rp",
-      texture_name: "atlas.items",
+    addPng(rp + "pack_icon.png", dummy);
+    addPng(bp + "pack_icon.png", dummy);
+    addPng(rp + "textures/items/wardrobe_icon.png", dummy);
+    addTxt(rp + "textures/item_texture.json", JSON.stringify({
+      resource_pack_name: "4d_wardrobe_rp", texture_name: "atlas.items",
       texture_data: { wardrobe_icon: { textures: "textures/items/wardrobe_icon" } }
     }, null, 2));
 
     var textures = { default: "textures/entity/steve", cape: "textures/entity/cape_invisible" };
     var geometry = { default: "geometry.humanoid.custom", cape: "geometry.cape" };
-    var renderControllers = new Array(
-      { "controller.render.player.first_person": "variable.is_first_person" }
-    );
+    var rcs = new Array({ "controller.render.player.first_person": "variable.is_first_person" });
 
     if (state["skin"].length > 0) {
-      renderControllers.push({ "controller.render.4d_skin": "!variable.is_first_person && !query.is_spectator" });
+      rcs.push({ "controller.render.4d_skin": "!variable.is_first_person && !query.is_spectator" });
     } else {
-      renderControllers.push({ "controller.render.player.third_person": "!variable.is_first_person && !query.is_spectator" });
+      rcs.push({ "controller.render.player.third_person": "!variable.is_first_person && !query.is_spectator" });
     }
 
-    var bpProperties = {};
-    var scriptCategories = new Array();
+    var props = {};
+    var menuCats = new Array();
 
-    for (var ci = 0; ci !== CATEGORIES.length; ci++) {
-      var cat = CATEGORIES.slice(ci, ci + 1).pop();
-      var items = state[cat.key];
-      var count = items.length;
-      if (count === 0) continue;
+    for (var ci = 0; ci !== CATS.length; ci++) {
+      var cat = CATS[ci];
+      var list = state[cat.key];
+      if (list.length === 0) continue;
 
-      bpProperties[cat.prop] = { type: "int", default: 0, range: new Array(0, count), client_sync: true };
-      var itemNames = new Array("0: " + cat.defaultZero);
+      props[cat.prop] = { type: "int", default: 0, range: new Array(0, list.length), client_sync: true };
+      var names = new Array("0: " + cat.zero);
 
       if (cat.key === "cape") {
-        var capeTexArray = new Array("Texture.cape");
-        for (var i = 0; i !== count; i++) {
-          var itemObj = items.slice(i, i + 1).pop();
-          var num = i + 1;
-          var idKey = "cape_" + num;
-          textures[idKey] = "textures/skins/" + idKey;
-          capeTexArray.push("Texture." + idKey);
-          itemNames.push(num + ": " + itemObj.name);
-          zip.addBase64(rpPrefix + "textures/skins/" + idKey + ".png", itemObj.pngB64 || DUMMY_PNG_B64);
+        var cTex = new Array("Texture.cape");
+        for (var i = 0; i !== list.length; i++) {
+          var num = i + 1, k = "cape_" + num;
+          textures[k] = "textures/skins/" + k;
+          cTex.push("Texture." + k);
+          names.push(num + ": " + list[i].name);
+          addPng(rp + "textures/skins/" + k + ".png", list[i].pngB64 || dummy);
         }
+        rcs.push({ "controller.render.4d_cape": "!variable.is_first_person && !query.is_spectator && query.property('custom:cape_id') > 0" });
+        addTxt(rp + "render_controllers/4d_cape.render_controllers.json", makeRc("controller.render.4d_cape", "custom:cape_id", null, cTex, "Material.cape"));
 
-        renderControllers.push({ "controller.render.4d_cape": "!variable.is_first_person && !query.is_spectator && query.property('custom:cape_id') > 0" });
-        zip.addText(rpPrefix + "render_controllers/4d_cape.render_controllers.json", JSON.stringify({
-          format_version: "1.10.0",
-          render_controllers: {
-            "controller.render.4d_cape": {
-              arrays: { textures: { "Array.capes": capeTexArray } },
-              geometry: "Geometry.cape",
-              materials: new Array({ "*": "Material.cape" }),
-              textures: new Array("Array.capes[query.property('custom:cape_id')]")
-            }
+        var syncEl = document.getElementById("syncElytra");
+        if (syncEl && syncEl.checked) {
+          var eTexObj = { default: "textures/models/armor/elytra", enchanted: "textures/misc/enchanted_item_glint" };
+          var eTexArr = new Array("Texture.default");
+          for (var ei = 0; ei !== list.length; ei++) {
+            var ek = "cape_" + (ei + 1);
+            eTexObj[ek] = "textures/skins/" + ek;
+            eTexArr.push("Texture." + ek);
           }
-        }, null, 2));
-
-        if (syncElytra) {
-          var elytraTextures = {
-            default: "textures/models/armor/elytra",
-            enchanted: "textures/misc/enchanted_item_glint"
-          };
-          var elytraTexArray = new Array("Texture.default");
-          for (var ei = 0; ei !== count; ei++) {
-            var eNum = ei + 1;
-            var eKey = "cape_" + eNum;
-            elytraTextures[eKey] = "textures/skins/" + eKey;
-            elytraTexArray.push("Texture." + eKey);
-          }
-
-          zip.addText(rpPrefix + "attachables/elytra.json", JSON.stringify({
+          addTxt(rp + "attachables/elytra.json", JSON.stringify({
             format_version: "1.10.0",
             "minecraft:attachable": {
               description: {
                 identifier: "minecraft:elytra",
                 materials: { default: "armor", enchanted: "armor_enchanted" },
-                textures: elytraTextures,
-                geometry: { default: "geometry.elytra" },
-                scripts: {
-                  parent_setup: "variable.chest_layer_visible = 0.0;",
-                  animate: new Array("default_controller")
-                },
-                animations: {
-                  default_controller: "controller.animation.elytra.default",
-                  default: "animation.elytra.default",
-                  gliding: "animation.elytra.gliding",
-                  sneaking: "animation.elytra.sneaking",
-                  swimming: "animation.elytra.swimming"
-                },
+                textures: eTexObj, geometry: { default: "geometry.elytra" },
+                scripts: { parent_setup: "variable.chest_layer_visible = 0.0;", animate: new Array("default_controller") },
+                animations: { default_controller: "controller.animation.elytra.default", default: "animation.elytra.default", gliding: "animation.elytra.gliding", sneaking: "animation.elytra.sneaking", swimming: "animation.elytra.swimming" },
                 render_controllers: new Array("controller.render.custom_elytra")
               }
             }
           }, null, 2));
-
-          zip.addText(rpPrefix + "render_controllers/4d_elytra.render_controllers.json", JSON.stringify({
+          addTxt(rp + "render_controllers/4d_elytra.render_controllers.json", JSON.stringify({
             format_version: "1.10.0",
             render_controllers: {
               "controller.render.custom_elytra": {
-                arrays: { textures: { "Array.elytras": elytraTexArray } },
+                arrays: { textures: { "Array.elytras": eTexArr } },
                 geometry: "Geometry.default",
                 materials: new Array({ "*": "variable.is_enchanted ? Material.enchanted : Material.default" }),
                 textures: new Array("Array.elytras[query.property('custom:cape_id')]", "Texture.enchanted")
@@ -698,270 +539,246 @@ function generateAddon() {
             }
           }, null, 2));
         }
-
-        scriptCategories.push({ label: cat.label, prop: cat.prop, score: cat.score, items: itemNames, max: count });
+        menuCats.push({ label: cat.label, prop: cat.prop, score: cat.score, items: names, max: list.length });
         continue;
       }
-      var geoArray = new Array(cat.key === "skin" ? "Geometry.default" : "Geometry." + cat.key + "_1");
-      var texArray = new Array(cat.key === "skin" ? "Texture.default" : "Texture." + cat.key + "_1");
 
-      for (var si = 0; si !== count; si++) {
-        var sItem = items.slice(si, si + 1).pop();
-        var sNum = si + 1;
-        var sIdKey = cat.key + "_" + sNum;
-        var geoId = cat.geoPrefix + sNum;
-        textures[sIdKey] = "textures/skins/" + sIdKey;
-        geometry[sIdKey] = geoId;
-        geoArray.push("Geometry." + sIdKey);
-        texArray.push("Texture." + sIdKey);
-        itemNames.push(sNum + ": " + sItem.name);
+      var gArr = new Array(cat.key === "skin" ? "Geometry.default" : "Geometry." + cat.key + "_1");
+      var tArr = new Array(cat.key === "skin" ? "Texture.default" : "Texture." + cat.key + "_1");
+      for (var si = 0; si !== list.length; si++) {
+        var sNum = si + 1, sKey = cat.key + "_" + sNum;
+        var sType = list[si].skinType || "4d";
+        textures[sKey] = "textures/skins/" + sKey;
+        tArr.push("Texture." + sKey);
+        names.push(sNum + ": " + list[si].name);
+        addPng(rp + "textures/skins/" + sKey + ".png", list[si].pngB64 || dummy);
 
-        if (sItem.geoText) {
-          try {
-            var parsed = JSON.parse(sItem.geoText);
-            if (parsed["minecraft:geometry"] && parsed["minecraft:geometry"].length > 0 && parsed["minecraft:geometry"].slice(0, 1).pop().description) {
-              parsed["minecraft:geometry"].slice(0, 1).pop().description.identifier = geoId;
-            } else {
-              var keys = Object.keys(parsed);
-              for (var ki = 0; ki !== keys.length; ki++) {
-                var kName = keys.slice(ki, ki + 1).pop();
-                if (kName.indexOf("geometry.") === 0) {
-                  parsed[geoId] = parsed[kName];
-                  delete parsed[kName];
-                  break;
-                }
-              }
-            }
-            zip.addText(rpPrefix + "models/entity/" + sIdKey + ".geo.json", JSON.stringify(parsed, null, 2));
-          } catch (e) {
-            zip.addText(rpPrefix + "models/entity/" + sIdKey + ".geo.json", sItem.geoText);
-          }
-        } else {
-          zip.addText(rpPrefix + "models/entity/" + sIdKey + ".geo.json", createDummyGeo(geoId));
+        if (cat.key === "skin" && (sType === "normal" || sType === "slim")) {
+          geometry["default_slim"] = "geometry.humanoid.customSlim";
+          gArr.push(sType === "slim" ? "Geometry.default_slim" : "Geometry.default");
+          continue;
         }
 
-        zip.addBase64(rpPrefix + "textures/skins/" + sIdKey + ".png", sItem.pngB64 || DUMMY_PNG_B64);
+        var gId = cat.geoPre + sNum;
+        geometry[sKey] = gId;
+        gArr.push("Geometry." + sKey);
+
+        var gOut = "";
+        if (list[si].geoText) {
+          try {
+            var pObj = JSON.parse(list[si].geoText);
+            if (pObj["minecraft:geometry"] && pObj["minecraft:geometry"][0] && pObj["minecraft:geometry"][0].description) {
+              pObj["minecraft:geometry"][0].description.identifier = gId;
+            }
+            gOut = JSON.stringify(pObj, null, 2);
+          } catch (e) { gOut = list[si].geoText; }
+        } else {
+          gOut = makeDummyGeo(gId);
+        }
+        addTxt(rp + "models/entity/" + sKey + ".geo.json", gOut);
       }
 
-      var ctrlName = "controller.render.4d_" + cat.key;
+      var cName = "controller.render.4d_" + cat.key;
       if (cat.key !== "skin") {
-        var rcObj = {};
-        rcObj[ctrlName] = "!variable.is_first_person && !query.is_spectator && query.property('" + cat.prop + "') > 0";
-        renderControllers.push(rcObj);
+        var rcRule = {};
+        rcRule[cName] = "!variable.is_first_person && !query.is_spectator && query.property('" + cat.prop + "') > 0";
+        rcs.push(rcRule);
       }
-
-      var rcDef = {};
-      rcDef[ctrlName] = {
-        arrays: {
-          geometries: { "Array.geos": geoArray },
-          textures: { "Array.texs": texArray }
-        },
-        geometry: "Array.geos[query.property('" + cat.prop + "')]",
-        materials: new Array({ "*": "Material.default" }),
-        textures: new Array("Array.texs[query.property('" + cat.prop + "')]")
-      };
-      zip.addText(rpPrefix + "render_controllers/4d_" + cat.key + ".render_controllers.json", JSON.stringify({
-        format_version: "1.10.0",
-        render_controllers: rcDef
-      }, null, 2));
-
-      scriptCategories.push({ label: cat.label, prop: cat.prop, score: cat.score, items: itemNames, max: count });
+      addTxt(rp + "render_controllers/4d_" + cat.key + ".render_controllers.json", makeRc(cName, cat.prop, gArr, tArr, "Material.default"));
+      menuCats.push({ label: cat.label, prop: cat.prop, score: cat.score, items: names, max: list.length });
     }
-    zip.addText(rpPrefix + "entity/player.entity.json", JSON.stringify({
-      format_version: "1.10.0",
+    var playerRp = {
+      "format_version": "1.10.0",
       "minecraft:client_entity": {
-        description: {
-          identifier: "minecraft:player",
-          materials: { default: "entity_alphatest", cape: "entity_alphatest", animated: "player_animated", spectator: "player_spectator" },
-          textures: textures,
-          geometry: geometry,
-          scripts: {
-            scale: "0.9375",
-            initialize: new Array("variable.is_holding_right = 0.0;", "variable.is_blinking = 0.0;", "variable.last_blink_time = 0.0;", "variable.hand_bob = 0.0;"),
-            pre_animation: new Array(
-              "variable.helmet_layer_visible = 1.0;", "variable.leg_layer_visible = 1.0;", "variable.boot_layer_visible = 1.0;", "variable.chest_layer_visible = 1.0;",
+        "description": {
+          "identifier": "minecraft:player",
+          "materials": { "default": "entity_alphatest", "cape": "entity_alphatest", "animated": "player_animated", "spectator": "player_spectator" },
+          "textures": textures,
+          "geometry": geometry,
+          "scripts": {
+            "scale": "0.9375",
+            "initialize": new Array("variable.is_holding_right = 0.0;", "variable.is_blinking = 0.0;", "variable.last_blink_time = 0.0;", "variable.hand_bob = 0.0;"),
+            "pre_animation": new Array(
+              "variable.helmet_layer_visible = 1.0;",
+              "variable.leg_layer_visible = 1.0;",
+              "variable.boot_layer_visible = 1.0;",
+              "variable.chest_layer_visible = 1.0;",
               "variable.attack_body_rot_y = Math.sin(360*Math.sqrt(variable.attack_time)) * 5.0;",
               "variable.tcos0 = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
               "variable.first_person_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
-              "variable.hand_bob = query.life_time < 0.01 ? 0.0 : variable.hand_bob + ((query.is_on_ground && query.is_alive ? math.clamp(math.sqrt(math.pow(query.position_delta(0), 2.0) + math.pow(query.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - variable.hand_bob) * 0.02;",
               "variable.map_angle = math.clamp(1 - variable.player_x_rotation / 45.1, 0.0, 1.0);",
               "variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;"
             ),
-            animate: new Array("root")
+            "animate": new Array("root")
           },
-          animations: {
-            root: "controller.animation.player.root", base_controller: "controller.animation.player.base", hudplayer: "controller.animation.player.hudplayer",
-            humanoid_base_pose: "animation.humanoid.base_pose", look_at_target: "controller.animation.humanoid.look_at_target",
-            look_at_target_ui: "animation.player.look_at_target.ui", look_at_target_default: "animation.humanoid.look_at_target.default",
-            look_at_target_gliding: "animation.humanoid.look_at_target.gliding", look_at_target_swimming: "animation.humanoid.look_at_target.swimming",
-            look_at_target_inverted: "animation.player.look_at_target.inverted", cape: "animation.player.cape", move.arms: "animation.player.move.arms",
-            move.legs: "animation.player.move.legs", swimming: "animation.player.swimming", swimming.legs: "animation.player.swimming.legs",
-            crawling: "animation.player.crawling", crawling.legs: "animation.player.crawling.legs", riding.arms: "animation.player.riding.arms",
-            riding.legs: "animation.player.riding.legs", holding: "animation.player.holding", brandish_spear: "animation.player.brandish_spear",
-            holding_spyglass: "animation.player.holding_spyglass", charging: "animation.player.charging", attack.positions: "animation.player.attack.positions",
-            attack.rotations: "animation.player.attack.rotations", sneaking: "animation.player.sneaking", bob: "animation.player.bob",
-            damage_nearby_mobs: "animation.player.damage_nearby_mobs", bow_and_arrow: "animation.player.bow_and_arrow",
-            use_item_progress: "animation.player.use_item_progress", skeleton_attack: "animation.skeleton.attack", sleeping: "animation.player.sleeping",
-            first_person_base_pose: "animation.player.first_person.base_pose", first_person_empty_hand: "animation.player.first_person.empty_hand",
-            first_person_swap_item: "animation.player.first_person.swap_item", first_person_shield_block: "animation.player.first_person.shield_block",
-            first_person_attack_controller: "controller.animation.player.first_person_attack", first_person_attack_rotation: "animation.player.first_person.attack_rotation",
-            first_person_vr_attack_rotation: "animation.player.first_person.vr_attack_rotation", first_person_walk: "animation.player.first_person.walk",
-            first_person_map_controller: "controller.animation.player.first_person_map", first_person_map_hold: "animation.player.first_person.map_hold",
-            first_person_map_hold_attack: "animation.player.first_person.map_hold_attack", first_person_map_hold_off_hand: "animation.player.first_person.map_hold_off_hand",
-            first_person_map_hold_main_hand: "animation.player.first_person.map_hold_main_hand", first_person_crossbow_equipped: "animation.player.first_person.crossbow_equipped",
-            third_person_crossbow_equipped: "animation.player.crossbow_equipped", third_person_bow_equipped: "animation.player.bow_equipped",
-            crossbow_hold: "animation.player.crossbow_hold", crossbow_controller: "controller.animation.player.crossbow",
-            shield_block_main_hand: "animation.player.shield_block_main_hand", shield_block_off_hand: "animation.player.shield_block_off_hand",
-            blink: "controller.animation.player.blink", fishing_rod: "animation.humanoid.fishing_rod",
-            holding_heavy_core: "animation.player.holding_heavy_core", brushing: "animation.humanoid.brushing"
+          "animations": {
+            "root": "controller.animation.player.root",
+            "base_controller": "controller.animation.player.base",
+            "hudplayer": "controller.animation.player.hudplayer",
+            "humanoid_base_pose": "animation.humanoid.base_pose",
+            "look_at_target": "controller.animation.humanoid.look_at_target",
+            "look_at_target_ui": "animation.player.look_at_target.ui",
+            "look_at_target_default": "animation.humanoid.look_at_target.default",
+            "look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+            "look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+            "look_at_target_inverted": "animation.player.look_at_target.inverted",
+            "cape": "animation.player.cape",
+            "move.arms": "animation.player.move.arms",
+            "move.legs": "animation.player.move.legs",
+            "swimming": "animation.player.swimming",
+            "swimming.legs": "animation.player.swimming.legs",
+            "riding.arms": "animation.player.riding.arms",
+            "riding.legs": "animation.player.riding.legs",
+            "holding": "animation.player.holding",
+            "brandish_spear": "animation.humanoid.brandish_spear",
+            "charging": "animation.humanoid.charging",
+            "attack.positions": "animation.player.attack.positions",
+            "attack.rotations": "animation.player.attack.rotations",
+            "sneaking": "animation.player.sneaking",
+            "bob": "animation.player.bob",
+            "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
+            "bow_and_arrow": "animation.humanoid.bow_and_arrow",
+            "use_item_progress": "animation.humanoid.use_item_progress",
+            "skeleton_attack": "animation.skeleton.attack",
+            "sleeping": "animation.player.sleeping",
+            "first_person_base_pose": "animation.player.first_person.base_pose",
+            "first_person_empty_hand": "animation.player.first_person.empty_hand",
+            "first_person_swap_item": "animation.player.first_person.swap_item",
+            "first_person_shield_block": "animation.player.first_person.shield_block",
+            "first_person_attack_controller": "controller.animation.player.first_person_attack",
+            "first_person_attack_rotation": "animation.player.first_person.attack_rotation",
+            "first_person_vr_attack_rotation": "animation.player.first_person.vr_attack_rotation",
+            "first_person_walk": "animation.player.first_person.walk",
+            "first_person_map_controller": "controller.animation.player.first_person_map",
+            "first_person_map_hold": "animation.player.first_person.map_hold",
+            "first_person_map_hold_attack": "animation.player.first_person.map_hold_attack",
+            "first_person_map_hold_off_hand": "animation.player.first_person.map_hold_off_hand",
+            "first_person_map_hold_main_hand": "animation.player.first_person.map_hold_main_hand",
+            "first_person_crossbow_equipped": "animation.player.first_person.crossbow_equipped",
+            "third_person_crossbow_equipped": "animation.player.crossbow_equipped",
+            "third_person_bow_equipped": "animation.player.bow_equipped",
+            "crossbow_hold": "animation.player.crossbow_hold",
+            "crossbow_controller": "controller.animation.player.crossbow",
+            "shield_block_main_hand": "animation.player.shield_block_main_hand",
+            "shield_block_off_hand": "animation.player.shield_block_off_hand",
+            "blink": "controller.animation.player.blink",
+            "fishing_rod": "animation.humanoid.fishing_rod"
           },
-          render_controllers: renderControllers,
-          enable_attachables: true
+          "render_controllers": rcs,
+          "enable_attachables": true
         }
       }
-    }, null, 2));
+    };
+    addTxt(rp + "entity/player.entity.json", JSON.stringify(playerRp, null, 2));
 
-    zip.addText(bpPrefix + "items/wardrobe_menu.json", JSON.stringify({
-      format_version: "1.21.50",
+    addTxt(bp + "items/wardrobe_menu.json", JSON.stringify({
+      "format_version": "1.21.50",
       "minecraft:item": {
-        description: { identifier: "custom:wardrobe_menu", menu_category: { category: "items" } },
-        components: { "minecraft:icon": "wardrobe_icon", "minecraft:display_name": { value: "§b着せ替えメニュー" }, "minecraft:max_stack_size": 1 }
+        "description": { "identifier": "custom:wardrobe_menu", "menu_category": { "category": "items" } },
+        "components": { "minecraft:icon": "wardrobe_icon", "minecraft:display_name": { "value": "§b着せ替えメニュー" }, "minecraft:max_stack_size": 1 }
       }
     }, null, 2));
 
-    zip.addText(bpPrefix + "entities/player.json", JSON.stringify({
-      format_version: "1.21.50",
+    var bpPlayerObj = {
+      "format_version": "1.21.50",
       "minecraft:entity": {
-        description: { identifier: "minecraft:player", is_spawnable: false, is_summonable: false, is_experimental: false, properties: bpProperties },
-        components: {
-          "minecraft:type_family": { family: new Array("player") },
+        "description": {
+          "identifier": "minecraft:player",
+          "is_spawnable": false,
+          "is_summonable": false,
+          "is_experimental": false,
+          "properties": props
+        },
+        "components": {
+          "minecraft:type_family": { "family": new Array("player") },
           "minecraft:is_hidden_when_invisible": {},
-          "minecraft:loot": { table: "loot_tables/empty.json" },
-          "minecraft:collision_box": { width: 0.6, height: 1.8 },
+          "minecraft:loot": { "table": "loot_tables/empty.json" },
+          "minecraft:collision_box": { "width": 0.6, "height": 1.8 },
           "minecraft:can_climb": {},
-          "minecraft:movement": { value: 0.1 },
-          "minecraft:hurt_on_condition": { damage_conditions: new Array({ filters: { test: "in_lava", subject: "self", operator: "==", value: true }, cause: "lava", damage_per_tick: 4 }) },
-          "minecraft:attack": { damage: 1 },
-          "minecraft:saturation": { value: 20, max: 20 },
-          "minecraft:exhaustion": { value: 0, max: 20 },
-          "minecraft:level": { value: 0, max: 24791 },
-          "minecraft:experience": { value: 0, max: 1 },
-          "minecraft:breathable": { total_supply: 15, suffocate_time: -1, inhale_time: 3.75, generates_bubbles: false },
-          "minecraft:nameable": { always_show: true, allow_name_tag_renaming: false },
-          "minecraft:physics": { push_towards_closest_space: true },
-          "minecraft:pushable": { is_pushable: false, is_pushable_by_piston: true },
-          "minecraft:insomnia": { days_until_insomnia: 3 },
-          "minecraft:rideable": {
-            seat_count: 2, family_types: new Array("parrot_tame"), pull_in_entities: true,
-            seats: new Array(
-              { position: new Array(0.4, -0.2, -0.1), min_rider_count: 0, max_rider_count: 0, lock_rider_rotation: 0 },
-              { position: new Array(-0.4, -0.2, -0.1), min_rider_count: 1, max_rider_count: 2, lock_rider_rotation: 0 }
-            )
-          },
+          "minecraft:movement": { "value": 0.1 },
+          "minecraft:attack": { "damage": 1 },
+          "minecraft:player.saturation": { "value": 5, "max": 20 },
+          "minecraft:player.exhaustion": { "value": 0, "max": 20 },
+          "minecraft:player.level": { "value": 0, "max": 24791 },
+          "minecraft:player.experience": { "value": 0, "max": 1 },
+          "minecraft:breathable": { "total_supply": 15, "suffocate_time": -1, "inhale_time": 3.75, "generates_bubbles": false },
+          "minecraft:nameable": { "always_show": true, "allow_name_tag_renaming": false },
+          "minecraft:physics": { "push_towards_closest_space": true },
+          "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": true },
+          "minecraft:insomnia": { "days_until_insomnia": 3 },
           "minecraft:conditional_bandwidth_optimization": {},
           "minecraft:block_climber": {}
         }
       }
-    }, null, 2));
+    };
+    addTxt(bp + "entities/player.json", JSON.stringify(bpPlayerObj, null, 2));
+    var rawJs = document.getElementById("raw-js").textContent.trim();
+    var nl = String.fromCharCode(10);
+    addTxt(bp + "scripts/main.js", "const CATS = " + JSON.stringify(menuCats) + ";" + nl + rawJs);
 
-    var hasAccessories = false;
-    for (var hi = 0; hi !== scriptCategories.length; hi++) {
-      if (scriptCategories.slice(hi, hi + 1).pop().prop !== "custom:skin_id") {
-        hasAccessories = true;
-        break;
-      }
-    }
-    var resetButtonCode = hasAccessories ? '  form.button("§c装飾・マントをすべて外す");\n' : '';
-    var resetActionCode = hasAccessories
-      ? '    } else {\n      for (const cat of CATEGORIES) {\n        if (cat.prop !== "custom:skin_id") applySelection(player, cat, 0);\n      }\n      player.sendMessage("§e装飾・マントをすべて外しました");\n'
-      : '';
-
-    var mainJsLines = new Array(
-      'import { world, system } from "@minecraft/server";',
-      'import { ActionFormData } from "@minecraft/server-ui";',
-      '',
-      'const CATEGORIES = ' + JSON.stringify(scriptCategories, null, 2) + ';',
-      '',
-      'world.afterEvents.itemUse.subscribe((event) => {',
-      '  if (event.itemStack.typeId === "custom:wardrobe_menu") {',
-      '    openMainMenu(event.source);',
-      '  }',
-      '});',
-      '',
-      'function openMainMenu(player) {',
-      '  const form = new ActionFormData()',
-      '    .title("4D着せ替えメニュー")',
-      '    .body("変更したい部位を選んでください");',
-      '',
-      '  for (const cat of CATEGORIES) {',
-      '    const currentId = player.getProperty(cat.prop) ?? 0;',
-      '    const currentLabel = cat.items[currentId] ?? "なし";',
-      '    form.button(cat.label + "\\n§8現在: " + currentLabel);',
-      '  }',
-      resetButtonCode +
-      '  form.show(player).then((response) => {',
-      '    if (response.canceled) return;',
-      '    if (response.selection !== CATEGORIES.length) {',
-      '      openSubMenu(player, CATEGORIES[response.selection]);',
-      resetActionCode +
-      '    }',
-      '  });',
-      '}',
-      '',
-      'function openSubMenu(player, category) {',
-      '  const form = new ActionFormData().title(category.label + " の選択");',
-      '  for (const itemName of category.items) form.button(itemName);',
-      '',
-      '  form.show(player).then((response) => {',
-      '    if (response.canceled) return;',
-      '    applySelection(player, category, response.selection);',
-      '    player.sendMessage("§a" + category.label + "を [ " + category.items[response.selection] + " ] に変更しました");',
-      '  });',
-      '}',
-      '',
-      'function applySelection(player, category, id) {',
-      '  player.setProperty(category.prop, id);',
-      '  player.runCommand("scoreboard players set @s " + category.score + " " + id);',
-      '}',
-      '',
-      'system.runInterval(() => {',
-      '  const objectives = CATEGORIES.map(cat => ({',
-      '    cat: cat,',
-      '    obj: world.scoreboard.getObjective(cat.score) ?? world.scoreboard.addObjective(cat.score, cat.score)',
-      '  }));',
-      '',
-      '  for (const player of world.getAllPlayers()) {',
-      '    for (const entry of objectives) {',
-      '      try {',
-      '        const raw = entry.obj.getScore(player) ?? 0;',
-      '        const clamped = Math.max(0, Math.min(entry.cat.max, raw));',
-      '        if (player.getProperty(entry.cat.prop) !== clamped) {',
-      '          player.setProperty(entry.cat.prop, clamped);',
-      '        }',
-      '      } catch (e) {}',
-      '    }',
-      '  }',
-      '}, 5);'
-    );
-
-    zip.addText(bpPrefix + "scripts/main.js", mainJsLines.join("\n"));
-
-    var blob = zip.buildBlob();
+    var blob = makeZip(files);
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
     a.download = "4d_wardrobe.mcaddon";
     document.body.appendChild(a);
     a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    status.textContent = "完了！ 4d_wardrobe.mcaddon をダウンロードしました。";
-  } catch (err) {
-    status.textContent = "エラーが発生しました: " + err.message;
+    setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+    st.textContent = "完了！ 4d_wardrobe.mcaddon をダウンロードしました！";
+  } catch (e) {
+    st.textContent = "エラー: " + e.message;
   }
 }
 
-initUI();
+initTabs();
+initStorage();
+</script>
+
+<script type="text/plain" id="raw-js">
+import { world, system } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
+
+world.afterEvents.itemUse.subscribe((ev) => {
+  if (ev.itemStack.typeId === "custom:wardrobe_menu") openMain(ev.source);
+});
+
+function openMain(player) {
+  const form = new ActionFormData().title("4D着せ替えメニュー").body("部位を選んでください");
+  for (const c of CATS) {
+    const cur = player.getProperty(c.prop) || 0;
+    form.button(c.label + " §8(" + (c.items[cur] || "なし") + ")");
+  }
+  form.show(player).then((res) => {
+    if (res.canceled) return;
+    openSub(player, CATS[res.selection]);
+  });
+}
+
+function openSub(player, cat) {
+  const form = new ActionFormData().title(cat.label);
+  for (const name of cat.items) form.button(name);
+  form.show(player).then((res) => {
+    if (res.canceled) return;
+    player.setProperty(cat.prop, res.selection);
+    player.runCommand("scoreboard players set @s " + cat.score + " " + res.selection);
+    player.sendMessage("§a" + cat.label + " を [ " + cat.items[res.selection] + " ] に変更しました！");
+  });
+}
+
+system.runInterval(() => {
+  for (const player of world.getAllPlayers()) {
+    for (const c of CATS) {
+      try {
+        const obj = world.scoreboard.getObjective(c.score) || world.scoreboard.addObjective(c.score, c.score);
+        const raw = obj.getScore(player) || 0;
+        const clamped = Math.max(0, Math.min(c.max, raw));
+        if (player.getProperty(c.prop) !== clamped) {
+          player.setProperty(c.prop, clamped);
+        }
+      } catch (e) {}
+    }
+  }
+}, 5);
 </script>
 </body>
 </html>
