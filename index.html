@@ -2,56 +2,56 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>マイクラ統合版 4D着せ替え＆マント・エリトラ ジェネレーター</title>
 <style>
-  body { font-family: sans-serif; background: #1e1e24; color: #f0f0f0; margin: 0; padding: 20px; }
-  .container { max-width: 940px; margin: 0 auto; }
-  h1 { font-size: 1.4rem; color: #4ade80; margin-bottom: 5px; }
-  p.desc { font-size: 0.9rem; color: #aaa; margin-bottom: 15px; }
-  .save-bar { background: #252532; border: 1px solid #3f3f52; padding: 12px 15px; border-radius: 8px; margin-bottom: 15px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .save-bar select, .save-bar input[type="text"] { padding: 7px 10px; border-radius: 4px; border: 1px solid #444; background: #14141c; color: #fff; }
-  .btn-save { background: #8b5cf6; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; cursor: pointer; font-weight: bold; }
-  .btn-load { background: #0ea5e9; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; cursor: pointer; font-weight: bold; }
-  .btn-reset { background: #ef4444; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-left: auto; }
-  .autosave-badge { font-size: 0.78rem; color: #4ade80; background: #142e20; padding: 4px 8px; border-radius: 4px; }
-  .pack-settings { background: #2b2b36; padding: 15px; border-radius: 8px; margin-bottom: 15px; display: flex; gap: 15px; flex-wrap: wrap; }
-  .pack-settings label { display: flex; flex-direction: column; font-size: 0.85rem; flex: 1; min-width: 200px; }
-  .pack-settings input { margin-top: 5px; padding: 8px; border-radius: 4px; border: 1px solid #444; background: #18181f; color: #fff; }
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 15px; }
-  .tab { padding: 10px 14px; background: #2b2b36; border: none; color: #ccc; border-radius: 6px; cursor: pointer; font-weight: bold; }
-  .tab.active { background: #4ade80; color: #111; }
-  .panel { background: #2b2b36; padding: 20px; border-radius: 8px; display: none; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { background: #1e1e24; color: #f0f0f0; margin: 0; padding: 14px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.2rem; color: #4ade80; margin: 0 0 6px 0; }
+  p.desc { font-size: 0.82rem; color: #aaa; margin: 0 0 14px 0; }
+  .save-bar { background: #252532; border: 1px solid #3f3f52; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .save-bar select, .save-bar input[type="text"] { padding: 7px 8px; border-radius: 4px; border: 1px solid #444; background: #14141c; color: #fff; font-size: 0.82rem; }
+  .btn-save { background: #8b5cf6; color: #fff; border: none; padding: 7px 11px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+  .btn-load { background: #0ea5e9; color: #fff; border: none; padding: 7px 11px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+  .btn-reset { background: #ef4444; color: #fff; border: none; padding: 7px 11px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem; margin-left: auto; }
+  .autosave-badge { font-size: 0.74rem; color: #4ade80; background: #142e20; padding: 4px 8px; border-radius: 4px; }
+  .pack-settings { background: #2b2b36; padding: 12px; border-radius: 8px; margin-bottom: 14px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .pack-settings label { display: flex; flex-direction: column; font-size: 0.82rem; flex: 1; min-width: 180px; }
+  .pack-settings input { margin-top: 5px; padding: 7px; border-radius: 4px; border: 1px solid #444; background: #18181f; color: #fff; }
+  .tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tab { padding: 8px 11px; background: #2b2b36; border: 1px solid #444; color: #ccc; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+  .tab.active { background: #4ade80; color: #111; border-color: #4ade80; }
+  .panel { background: #2b2b36; padding: 15px; border-radius: 8px; display: none; }
   .panel.active { display: block; }
-  .option-box { background: #23232e; border: 1px solid #4ade8055; padding: 12px; border-radius: 6px; margin-bottom: 15px; }
-  .option-box label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: bold; color: #4ade80; }
-  .option-box small { display: block; color: #aaa; margin-top: 4px; margin-left: 24px; font-size: 0.8rem; }
-  .slot { background: #1e1e26; border: 1px solid #3f3f4e; padding: 12px; border-radius: 6px; margin-bottom: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .slot-num { font-weight: bold; color: #4ade80; width: 40px; }
-  .slot input[type="text"] { padding: 6px; border-radius: 4px; border: 1px solid #444; background: #14141a; color: #fff; width: 150px; }
-  .file-box { font-size: 0.8rem; background: #252530; padding: 6px 10px; border-radius: 4px; border: 1px dashed #555; }
-  .file-loaded { color: #38bdf8; font-weight: bold; display: block; margin-top: 2px; font-size: 0.75rem; }
-  .btn-del { background: #ef4444; color: #fff; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; margin-left: auto; }
-  .btn-add { background: #3b82f6; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 5px; }
-  .download-area { margin-top: 25px; text-align: center; }
-  .btn-dl { background: #4ade80; color: #111; border: none; padding: 15px 30px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 12px rgba(74,222,128,0.3); }
-  .btn-dl:hover { background: #22c55e; }
-  .status { margin-top: 10px; font-size: 0.9rem; color: #fbbf24; }
+  .option-box { background: #23232e; border: 1px solid #4ade8055; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+  .option-box label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: bold; color: #4ade80; font-size: 0.85rem; }
+  .option-box small { display: block; color: #aaa; margin-top: 4px; margin-left: 24px; font-size: 0.76rem; }
+  .slot { background: #1e1e26; border: 1px solid #3f3f4e; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .slot-num { font-weight: bold; color: #4ade80; width: 34px; font-size: 0.85rem; }
+  .slot input[type="text"] { padding: 6px; border-radius: 4px; border: 1px solid #444; background: #14141a; color: #fff; width: 140px; font-size: 0.82rem; }
+  .file-box { font-size: 0.76rem; background: #252530; padding: 5px 8px; border-radius: 4px; border: 1px dashed #555; }
+  .file-loaded { color: #38bdf8; font-weight: bold; display: block; margin-top: 2px; font-size: 0.72rem; }
+  .btn-del { background: #ef4444; color: #fff; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; margin-left: auto; font-size: 0.78rem; }
+  .btn-add { background: #3b82f6; color: #fff; border: none; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 4px; font-size: 0.84rem; }
+  .download-area { margin-top: 20px; text-align: center; }
+  .btn-dl { background: #4ade80; color: #111; border: none; padding: 14px 24px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; }
+  .status { margin-top: 10px; font-size: 0.85rem; color: #fbbf24; }
 </style>
 </head>
 <body>
 <div class="container">
   <h1>マイクラ統合版 4D着せ替え＆マント・エリトラ ジェネレーター</h1>
-  <p class="desc">外部ライブラリ完全不使用・オフライン動作対応。オートセーブ＆複数保存付き。</p>
+  <p class="desc">ローカルプレビュー完全対応（ES5互換・localStorage保存）。0個の部位は出力されません。</p>
 
   <div class="save-bar">
-    <span class="autosave-badge" id="autosaveStatus">オートセーブ待機中</span>
-    <input type="text" id="saveName" placeholder="保存名（例: 衣装セットA）" style="width:160px;">
-    <button class="btn-save" onclick="saveNamedProject()">名前を付けて保存</button>
-    <select id="savedList"><option value="">-- 保存済みデータ --</option></select>
-    <button class="btn-load" onclick="loadNamedProject()">読込</button>
-    <button class="btn-del" style="margin-left:0;" onclick="deleteNamedProject()">削除</button>
-    <button class="btn-reset" onclick="resetAll()">全リセット</button>
+    <span class="autosave-badge" id="autosaveStatus">自動保存: 待機中</span>
+    <input type="text" id="saveName" placeholder="保存名（例: セットA）" style="width:130px;">
+    <button type="button" class="btn-save" onclick="saveNamedProject()">保存</button>
+    <select id="savedList"><option value="">-- 保存済 (0) --</option></select>
+    <button type="button" class="btn-load" onclick="loadNamedProject()">読込</button>
+    <button type="button" class="btn-del" style="margin-left:0;" onclick="deleteNamedProject()">削除</button>
+    <button type="button" class="btn-reset" onclick="resetAll()">全リセット</button>
   </div>
 
   <div class="pack-settings">
@@ -59,7 +59,7 @@
       <input type="text" id="addonName" value="My 4D Wardrobe" oninput="triggerAutoSave()">
     </label>
     <label>メニューアイテム用アイコン (.png / 任意)
-      <input type="file" id="menuIcon" accept=".png" onchange="handleMenuIcon(this)">
+      <input type="file" id="menuIcon" accept=".png,image/png" onchange="handleMenuIcon(this)">
       <span class="file-loaded" id="menuIconName"></span>
     </label>
   </div>
@@ -68,122 +68,135 @@
   <div id="panels"></div>
 
   <div class="download-area">
-    <button class="btn-dl" onclick="generateAddon()">.mcaddon を生成してダウンロード</button>
+    <button type="button" class="btn-dl" onclick="generateAddon()">.mcaddon を生成してダウンロード</button>
     <div class="status" id="status"></div>
   </div>
 </div>
 <script>
-// --- 外部ライブラリ不要の自前ZIP（.mcaddon）生成クラス ---
-class PureZip {
-  constructor() {
-    this.files = [];
-    this.crcTable = new Uint32Array(256);
-    for (let i = 0; i < 256; i++) {
-      let c = i;
-      for (let k = 0; k < 8; k++) {
-        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-      }
-      this.crcTable[i] = c;
-    }
+// --- ES5互換 自前ZIP（.mcaddon）ビルダー ---
+var crcTable = new Uint32Array(256);
+for (var ci = 0; ci !== 256; ci++) {
+  var cVal = ci;
+  for (var ck = 0; ck !== 8; ck++) {
+    cVal = (cVal & 1) ? (0xEDB88320 ^ (cVal >>> 1)) : (cVal >>> 1);
   }
-
-  crc32(uint8) {
-    let crc = 0xFFFFFFFF;
-    for (let i = 0; i < uint8.length; i++) {
-      crc = this.crcTable[(crc ^ uint8[i]) & 0xFF] ^ (crc >>> 8);
-    }
-    return (crc ^ 0xFFFFFFFF) >>> 0;
-  }
-
-  addText(path, text) {
-    const encoder = new TextEncoder();
-    this.files.push({ path, data: encoder.encode(text) });
-  }
-
-  addBuffer(path, arrayBuffer) {
-    this.files.push({ path, data: new Uint8Array(arrayBuffer) });
-  }
-
-  addBase64(path, b64) {
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    this.files.push({ path, data: bytes });
-  }
-
-  buildBlob() {
-    const encoder = new TextEncoder();
-    const localParts = [];
-    const centralParts = [];
-    let offset = 0;
-
-    for (const file of this.files) {
-      const nameBytes = encoder.encode(file.path);
-      const data = file.data;
-      const crc = this.crc32(data);
-
-      // Local File Header (30 bytes + name)
-      const localHeader = new ArrayBuffer(30 + nameBytes.length);
-      const lv = new DataView(localHeader);
-      lv.setUint32(0, 0x04034b50, true);
-      lv.setUint16(4, 20, true);
-      lv.setUint16(6, 0x0800, true); // UTF-8 flag
-      lv.setUint16(8, 0, true);      // Store (no compression)
-      lv.setUint16(10, 0, true);
-      lv.setUint16(12, 0x0021, true);
-      lv.setUint32(14, crc, true);
-      lv.setUint32(18, data.length, true);
-      lv.setUint32(22, data.length, true);
-      lv.setUint16(26, nameBytes.length, true);
-      lv.setUint16(28, 0, true);
-      new Uint8Array(localHeader, 30).set(nameBytes);
-
-      localParts.push(localHeader, data);
-
-      // Central Directory Header (46 bytes + name)
-      const centralHeader = new ArrayBuffer(46 + nameBytes.length);
-      const cv = new DataView(centralHeader);
-      cv.setUint32(0, 0x02014b50, true);
-      cv.setUint16(4, 20, true);
-      cv.setUint16(6, 20, true);
-      cv.setUint16(8, 0x0800, true);
-      cv.setUint16(10, 0, true);
-      cv.setUint16(12, 0, true);
-      cv.setUint16(14, 0x0021, true);
-      cv.setUint32(16, crc, true);
-      cv.setUint32(20, data.length, true);
-      cv.setUint32(24, data.length, true);
-      cv.setUint16(28, nameBytes.length, true);
-      cv.setUint16(30, 0, true);
-      cv.setUint16(32, 0, true);
-      cv.setUint16(34, 0, true);
-      cv.setUint16(36, 0, true);
-      cv.setUint32(38, 0, true);
-      cv.setUint32(42, offset, true);
-      new Uint8Array(centralHeader, 46).set(nameBytes);
-
-      centralParts.push(centralHeader);
-      offset += localHeader.byteLength + data.length;
-    }
-
-    const centralSize = centralParts.reduce((s, b) => s + b.byteLength, 0);
-    const eocd = new ArrayBuffer(22);
-    const ev = new DataView(eocd);
-    ev.setUint32(0, 0x06054b50, true);
-    ev.setUint16(4, 0, true);
-    ev.setUint16(6, 0, true);
-    ev.setUint16(8, this.files.length, true);
-    ev.setUint16(10, this.files.length, true);
-    ev.setUint32(12, centralSize, true);
-    ev.setUint32(16, offset, true);
-    ev.setUint16(20, 0, true);
-
-    return new Blob(localParts.concat(centralParts, eocd), { type: "application/zip" });
-  }
+  crcTable[ci] = cVal;
 }
 
-// --- カテゴリー定義とIndexedDB保存基盤 ---
-const CATEGORIES = [
+function calcCrc32(uint8) {
+  var crc = 0xFFFFFFFF;
+  for (var i = 0; i !== uint8.length; i++) {
+    crc = crcTable[(crc ^ uint8[i]) & 0xFF] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function strToUtf8Bytes(str) {
+  var utf8 = unescape(encodeURIComponent(str));
+  var arr = new Uint8Array(utf8.length);
+  for (var i = 0; i !== utf8.length; i++) {
+    arr[i] = utf8.charCodeAt(i);
+  }
+  return arr;
+}
+
+function b64ToBytes(b64) {
+  var bin = atob(b64);
+  var arr = new Uint8Array(bin.length);
+  for (var i = 0; i !== bin.length; i++) {
+    arr[i] = bin.charCodeAt(i);
+  }
+  return arr;
+}
+
+function createZipBuilder() {
+  var files = new Array();
+  return {
+    addText: function(path, text) {
+      files.push({ path: path, data: strToUtf8Bytes(text) });
+    },
+    addBase64: function(path, b64) {
+      files.push({ path: path, data: b64ToBytes(b64) });
+    },
+    buildBlob: function() {
+      var localParts = new Array();
+      var centralParts = new Array();
+      var offset = 0;
+
+      for (var i = 0; i !== files.length; i++) {
+        var file = files.slice(i, i + 1).pop();
+        var nameBytes = strToUtf8Bytes(file.path);
+        var data = file.data;
+        var crc = calcCrc32(data);
+
+        var localHeader = new ArrayBuffer(30 + nameBytes.length);
+        var lv = new DataView(localHeader);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x0021, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        new Uint8Array(localHeader, 30).set(nameBytes);
+
+        localParts.push(localHeader);
+        localParts.push(data);
+
+        var centralHeader = new ArrayBuffer(46 + nameBytes.length);
+        var cv = new DataView(centralHeader);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x0021, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        new Uint8Array(centralHeader, 46).set(nameBytes);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.byteLength + data.length;
+      }
+
+      var centralSize = 0;
+      for (var j = 0; j !== centralParts.length; j++) {
+        centralSize += centralParts.slice(j, j + 1).pop().byteLength;
+      }
+
+      var eocd = new ArrayBuffer(22);
+      var ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      var allParts = localParts.concat(centralParts);
+      allParts.push(eocd);
+      return new Blob(allParts, { type: "application/zip" });
+    }
+  };
+}
+
+// --- カテゴリー定義とlocalStorage保存エンジン ---
+var CATEGORIES = new Array(
   { key: "skin", label: "4Dスキン（本体）", prop: "custom:skin_id", score: "skin_id", geoPrefix: "geometry.custom_4d_", defaultZero: "通常スキン", needsGeo: true },
   { key: "cape", label: "マント（Cape）", prop: "custom:cape_id", score: "cape_id", geoPrefix: null, defaultZero: "なし", needsGeo: false },
   { key: "head", label: "頭上アクセ", prop: "custom:acc_head", score: "acc_head", geoPrefix: "geometry.custom_head_", defaultZero: "なし", needsGeo: true },
@@ -191,245 +204,225 @@ const CATEGORIES = [
   { key: "back", label: "背中アクセ", prop: "custom:acc_back", score: "acc_back", geoPrefix: "geometry.custom_back_", defaultZero: "なし", needsGeo: true },
   { key: "tail", label: "腰・尻尾アクセ", prop: "custom:acc_tail", score: "acc_tail", geoPrefix: "geometry.custom_tail_", defaultZero: "なし", needsGeo: true },
   { key: "aura", label: "オーラ・ペット", prop: "custom:acc_aura", score: "acc_aura", geoPrefix: "geometry.custom_aura_", defaultZero: "なし", needsGeo: true }
-];
+);
 
-let state = {};
-let menuIconData = null;
-CATEGORIES.forEach(c => state[c.key] = []);
-
-const DB_NAME = "4d_wardrobe_pure_db";
-const STORE_NAME = "projects";
-
-function openDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 1);
-    req.onupgradeneeded = (e) => {
-      const db = e.target.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: "id" });
-      }
-    };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
+var state = {};
+var menuIconData = null;
+for (var cIdx = 0; cIdx !== CATEGORIES.length; cIdx++) {
+  state[CATEGORIES.slice(cIdx, cIdx + 1).pop().key] = new Array();
 }
 
-async function dbPut(record) {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).put(record);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
+var AUTOSAVE_KEY = "mcbe_4d_wardrobe_auto_v1";
+var PROJECTS_KEY = "mcbe_4d_wardrobe_projs_v1";
 
-async function dbGet(id) {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readonly");
-    const req = tx.objectStore(STORE_NAME).get(id);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-async function dbGetAll() {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readonly");
-    const req = tx.objectStore(STORE_NAME).getAll();
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-async function dbDelete(id) {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).delete(id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
-// --- スナップショット保存・復元・リセット ---
-function cloneFullSnapshot(id, title) {
-  const clonedState = {};
-  for (const key of Object.keys(state)) {
-    clonedState[key] = state[key].map(item => ({
-      name: item.name,
-      geoName: item.geoName || null,
-      geoText: item.geoText || null,
-      pngName: item.pngName || null,
-      pngBuffer: item.pngBuffer ? item.pngBuffer.slice(0) : null
-    }));
-  }
+function buildSnapshot(id, title) {
+  var elytraEl = document.getElementById("syncElytra");
   return {
-    id,
-    title,
+    id: id,
+    title: title,
     updatedAt: Date.now(),
     addonName: document.getElementById("addonName").value,
-    syncElytra: document.getElementById("syncElytra")?.checked ?? true,
-    menuIconData: menuIconData ? { name: menuIconData.name, buffer: menuIconData.buffer.slice(0) } : null,
-    state: clonedState
+    syncElytra: elytraEl ? elytraEl.checked : true,
+    menuIconData: menuIconData,
+    state: JSON.parse(JSON.stringify(state))
   };
 }
 
-let autoSaveTimer = null;
+var autoSaveTimer = null;
 function triggerAutoSave() {
-  const badge = document.getElementById("autosaveStatus");
-  badge.textContent = "保存中...";
+  var badge = document.getElementById("autosaveStatus");
+  if (badge) badge.textContent = "保存中...";
   clearTimeout(autoSaveTimer);
-  autoSaveTimer = setTimeout(async () => {
+  autoSaveTimer = setTimeout(function() {
     try {
-      await dbPut(cloneFullSnapshot("__autosave__", "オートセーブ"));
-      badge.textContent = "オートセーブ済 ✓";
+      localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(buildSnapshot("__auto__", "自動保存")));
+      if (badge) badge.textContent = "自動保存済 ✓";
     } catch (e) {
-      badge.textContent = "保存エラー";
+      if (badge) badge.textContent = "容量上限(画像多め)";
     }
   }, 400);
 }
 
-async function saveNamedProject() {
-  const input = document.getElementById("saveName");
-  const title = input.value.trim();
-  if (!title) {
-    alert("保存名を入力してください（例：衣装セットA）");
-    return;
+function getSavedProjects() {
+  try {
+    var raw = localStorage.getItem(PROJECTS_KEY);
+    var parsed = raw ? JSON.parse(raw) : new Array();
+    return Array.isArray(parsed) ? parsed : new Array();
+  } catch (e) {
+    return new Array();
   }
-  const id = "proj_" + Date.now();
-  await dbPut(cloneFullSnapshot(id, title));
-  input.value = "";
-  await refreshSavedList();
-  document.getElementById("status").textContent = `「${title}」を保存しました！`;
 }
 
-async function refreshSavedList() {
-  const list = await dbGetAll();
-  const select = document.getElementById("savedList");
-  const savedProjects = list.filter(x => x.id !== "__autosave__").sort((a, b) => b.updatedAt - a.updatedAt);
-  select.innerHTML = `<option value="">-- 保存済みデータ (${savedProjects.length}件) --</option>`;
-  savedProjects.forEach(proj => {
-    const opt = document.createElement("option");
+function saveNamedProject() {
+  var input = document.getElementById("saveName");
+  var title = input.value.trim();
+  if (!title) {
+    alert("保存名を入力してください（例：セットA）");
+    return;
+  }
+  try {
+    var list = getSavedProjects();
+    list.unshift(buildSnapshot("proj_" + Date.now(), title));
+    localStorage.setItem(PROJECTS_KEY, JSON.stringify(list));
+    input.value = "";
+    refreshSavedList();
+    document.getElementById("status").textContent = "「" + title + "」を保存しました！";
+  } catch (e) {
+    alert("保存容量の上限を超えました。不要な保存データを削除してください。");
+  }
+}
+
+function refreshSavedList() {
+  var list = getSavedProjects();
+  var select = document.getElementById("savedList");
+  select.innerHTML = '<option value="">-- 保存済 (' + list.length + ') --</option>';
+  for (var i = 0; i !== list.length; i++) {
+    var proj = list.slice(i, i + 1).pop();
+    var opt = document.createElement("option");
     opt.value = proj.id;
     opt.textContent = proj.title;
     select.appendChild(opt);
-  });
+  }
 }
 
-async function loadNamedProject() {
-  const id = document.getElementById("savedList").value;
+function loadNamedProject() {
+  var id = document.getElementById("savedList").value;
   if (!id) return;
-  const data = await dbGet(id);
-  if (!data) return;
-  applySnapshot(data);
-  triggerAutoSave();
-  document.getElementById("status").textContent = `「${data.title}」を読み込みました！`;
+  var list = getSavedProjects();
+  for (var i = 0; i !== list.length; i++) {
+    var proj = list.slice(i, i + 1).pop();
+    if (proj.id === id) {
+      applySnapshot(proj);
+      triggerAutoSave();
+      document.getElementById("status").textContent = "「" + proj.title + "」を読み込みました！";
+      return;
+    }
+  }
 }
 
-async function deleteNamedProject() {
-  const select = document.getElementById("savedList");
-  const id = select.value;
+function deleteNamedProject() {
+  var id = document.getElementById("savedList").value;
   if (!id) return;
   if (!confirm("選択中の保存データを削除しますか？")) return;
-  await dbDelete(id);
-  await refreshSavedList();
+  var list = getSavedProjects();
+  var nextList = new Array();
+  for (var i = 0; i !== list.length; i++) {
+    var proj = list.slice(i, i + 1).pop();
+    if (proj.id !== id) nextList.push(proj);
+  }
+  localStorage.setItem(PROJECTS_KEY, JSON.stringify(nextList));
+  refreshSavedList();
   document.getElementById("status").textContent = "保存データを削除しました。";
 }
 
 function applySnapshot(data) {
   document.getElementById("addonName").value = data.addonName || "My 4D Wardrobe";
-  const elytraChk = document.getElementById("syncElytra");
-  if (elytraChk) elytraChk.checked = data.syncElytra ?? true;
+  var elytraChk = document.getElementById("syncElytra");
+  if (elytraChk) elytraChk.checked = (data.syncElytra !== undefined) ? data.syncElytra : true;
 
   menuIconData = data.menuIconData || null;
-  document.getElementById("menuIconName").textContent = menuIconData ? `読込済: ${menuIconData.name}` : "";
+  document.getElementById("menuIconName").textContent = menuIconData ? ("読込済: " + menuIconData.name) : "";
 
-  CATEGORIES.forEach(c => {
-    state[c.key] = (data.state && data.state[c.key]) ? data.state[c.key] : [];
-    renderSlots(c.key);
-  });
+  for (var i = 0; i !== CATEGORIES.length; i++) {
+    var key = CATEGORIES.slice(i, i + 1).pop().key;
+    state[key] = (data.state && Array.isArray(data.state[key])) ? data.state[key] : new Array();
+    renderSlots(key);
+  }
 }
 
-async function resetAll() {
-  if (!confirm("現在編集中のすべてのスロットと設定をリセット（全消去）しますか？\n※「名前を付けて保存」したデータは消えません。")) return;
+function resetAll() {
+  if (!confirm("現在編集中のスロットと設定をすべてリセットしますか？\n※「保存」したデータは消えません。")) return;
+  try { localStorage.removeItem(AUTOSAVE_KEY); } catch (e) {}
   document.getElementById("addonName").value = "My 4D Wardrobe";
-  const elytraChk = document.getElementById("syncElytra");
+  var elytraChk = document.getElementById("syncElytra");
   if (elytraChk) elytraChk.checked = true;
   document.getElementById("menuIcon").value = "";
   document.getElementById("menuIconName").textContent = "";
   menuIconData = null;
-  CATEGORIES.forEach(c => {
-    state[c.key] = [];
-    renderSlots(c.key);
-  });
-  triggerAutoSave();
+  for (var i = 0; i !== CATEGORIES.length; i++) {
+    var key = CATEGORIES.slice(i, i + 1).pop().key;
+    state[key] = new Array();
+    renderSlots(key);
+  }
+  document.getElementById("autosaveStatus").textContent = "リセット済";
   document.getElementById("status").textContent = "すべてのスロットをリセットしました。";
 }
+// --- UI構築・ファイル選択処理（ES5互換） ---
+function findCategory(key) {
+  for (var i = 0; i !== CATEGORIES.length; i++) {
+    var c = CATEGORIES.slice(i, i + 1).pop();
+    if (c.key === key) return c;
+  }
+  return null;
+}
 
-// --- UI構築・ファイル選択処理 ---
-async function initUI() {
-  const tabsEl = document.getElementById("tabs");
-  const panelsEl = document.getElementById("panels");
+function initUI() {
+  var tabsEl = document.getElementById("tabs");
+  var panelsEl = document.getElementById("panels");
 
-  CATEGORIES.forEach((cat, idx) => {
-    const tab = document.createElement("button");
-    tab.className = "tab" + (idx === 0 ? " active" : "");
-    tab.id = `tab-${cat.key}`;
-    tab.textContent = `${cat.label} (0)`;
-    tab.onclick = () => switchTab(cat.key);
-    tabsEl.appendChild(tab);
+  for (var i = 0; i !== CATEGORIES.length; i++) {
+    (function(cat, idx) {
+      var tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "tab" + (idx === 0 ? " active" : "");
+      tab.id = "tab-" + cat.key;
+      tab.textContent = cat.label + " (0)";
+      tab.onclick = function() { switchTab(cat.key); };
+      tabsEl.appendChild(tab);
 
-    const panel = document.createElement("div");
-    panel.className = "panel" + (idx === 0 ? " active" : "");
-    panel.id = `panel-${cat.key}`;
+      var panel = document.createElement("div");
+      panel.className = "panel" + (idx === 0 ? " active" : "");
+      panel.id = "panel-" + cat.key;
 
-    let extraHtml = "";
-    if (cat.key === "cape") {
-      extraHtml = `
-        <div class="option-box">
-          <label><input type="checkbox" id="syncElytra" checked onchange="triggerAutoSave()"> エリトラ（Elytra）の見た目もマントに合わせて変更する</label>
-          <small>ONにすると、マントを選んだ状態でエリトラを装備した際に同じテクスチャ（64x32規格）がエリトラにも反映されます。</small>
-        </div>
-      `;
-    }
+      var extraHtml = "";
+      if (cat.key === "cape") {
+        extraHtml =
+          '<div class="option-box">' +
+            '<label><input type="checkbox" id="syncElytra" checked onchange="triggerAutoSave()"> エリトラ（Elytra）の見た目もマントに合わせて変更する</label>' +
+            '<small>ONにすると、マントを選んだ状態でエリトラを装備した際に同じテクスチャ（64x32規格）がエリトラにも反映されます。</small>' +
+          '</div>';
+      }
 
-    panel.innerHTML = `
-      ${extraHtml}
-      <div id="list-${cat.key}"></div>
-      <button class="btn-add" onclick="addSlot('${cat.key}')">＋ ${cat.label} を追加</button>
-    `;
-    panelsEl.appendChild(panel);
-  });
+      panel.innerHTML =
+        extraHtml +
+        '<div id="list-' + cat.key + '"></div>' +
+        '<button type="button" class="btn-add" onclick="addSlot(\'' + cat.key + '\')">＋ ' + cat.label + ' を追加</button>';
+      panelsEl.appendChild(panel);
+    })(CATEGORIES.slice(i, i + 1).pop(), i);
+  }
 
-  await refreshSavedList();
+  refreshSavedList();
 
   try {
-    const autoData = await dbGet("__autosave__");
-    if (autoData) {
-      applySnapshot(autoData);
-      document.getElementById("autosaveStatus").textContent = "前回の作業を復元済 ✓";
+    var autoRaw = localStorage.getItem(AUTOSAVE_KEY);
+    if (autoRaw) {
+      var autoData = JSON.parse(autoRaw);
+      if (autoData && autoData.state) {
+        applySnapshot(autoData);
+        document.getElementById("autosaveStatus").textContent = "前回復元済 ✓";
+      }
     }
   } catch (e) {}
 }
 
 function switchTab(key) {
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  document.getElementById(`tab-${key}`).classList.add("active");
-  document.getElementById(`panel-${key}`).classList.add("active");
+  var tabs = document.querySelectorAll(".tab");
+  var panels = document.querySelectorAll(".panel");
+  for (var i = 0; i !== tabs.length; i++) tabs[i].classList.remove("active");
+  for (var j = 0; j !== panels.length; j++) panels[j].classList.remove("active");
+  document.getElementById("tab-" + key).classList.add("active");
+  document.getElementById("panel-" + key).classList.add("active");
 }
 
 function addSlot(key) {
-  const cat = CATEGORIES.find(c => c.key === key);
-  const num = state[key].length + 1;
+  var cat = findCategory(key);
+  var num = state[key].length + 1;
   state[key].push({
-    name: `${cat.label} ${num}`,
+    name: cat.label + " " + num,
     geoName: null,
     geoText: null,
     pngName: null,
-    pngBuffer: null
+    pngB64: null
   });
   renderSlots(key);
   triggerAutoSave();
@@ -441,84 +434,119 @@ function removeSlot(key, index) {
   triggerAutoSave();
 }
 
-async function handleMenuIcon(input) {
-  const file = input.files[0];
+function handleMenuIcon(input) {
+  var file = input.files.item(0);
   if (!file) return;
-  menuIconData = { name: file.name, buffer: await file.arrayBuffer() };
-  document.getElementById("menuIconName").textContent = `読込済: ${file.name}`;
-  triggerAutoSave();
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var dataUrl = e.target.result;
+    var b64 = dataUrl.split(",").pop();
+    menuIconData = { name: file.name, b64: b64 };
+    document.getElementById("menuIconName").textContent = "読込済: " + file.name;
+    triggerAutoSave();
+  };
+  reader.readAsDataURL(file);
 }
 
-async function handleGeoFile(key, idx, input) {
-  const file = input.files[0];
+function handleGeoFile(key, idx, input) {
+  var file = input.files.item(0);
   if (!file) return;
-  state[key][idx].geoName = file.name;
-  state[key][idx].geoText = await file.text();
-  renderSlots(key);
-  triggerAutoSave();
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var target = state[key].slice(idx, idx + 1).pop();
+    if (target) {
+      target.geoName = file.name;
+      target.geoText = e.target.result;
+      renderSlots(key);
+      triggerAutoSave();
+    }
+  };
+  reader.readAsText(file);
 }
 
-async function handlePngFile(key, idx, input) {
-  const file = input.files[0];
+function handlePngFile(key, idx, input) {
+  var file = input.files.item(0);
   if (!file) return;
-  state[key][idx].pngName = file.name;
-  state[key][idx].pngBuffer = await file.arrayBuffer();
-  renderSlots(key);
-  triggerAutoSave();
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var dataUrl = e.target.result;
+    var b64 = dataUrl.split(",").pop();
+    var target = state[key].slice(idx, idx + 1).pop();
+    if (target) {
+      target.pngName = file.name;
+      target.pngB64 = b64;
+      renderSlots(key);
+      triggerAutoSave();
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateSlotName(key, idx, val) {
+  var target = state[key].slice(idx, idx + 1).pop();
+  if (target) {
+    target.name = val;
+    triggerAutoSave();
+  }
 }
 
 function renderSlots(key) {
-  const cat = CATEGORIES.find(c => c.key === key);
-  const listEl = document.getElementById(`list-${key}`);
+  var cat = findCategory(key);
+  var listEl = document.getElementById("list-" + key);
   listEl.innerHTML = "";
 
-  state[key].forEach((item, idx) => {
-    const num = idx + 1;
-    const div = document.createElement("div");
+  for (var idx = 0; idx !== state[key].length; idx++) {
+    var item = state[key].slice(idx, idx + 1).pop();
+    var num = idx + 1;
+    var div = document.createElement("div");
     div.className = "slot";
 
-    const geoStatus = item.geoName ? `<span class="file-loaded">読込済: ${item.geoName}</span>` : "";
-    const pngStatus = item.pngName ? `<span class="file-loaded">読込済: ${item.pngName}</span>` : "";
+    var geoStatus = item.geoName ? ('<span class="file-loaded">読込済: ' + item.geoName + '</span>') : "";
+    var pngStatus = item.pngName ? ('<span class="file-loaded">読込済: ' + item.pngName + '</span>') : "";
 
-    const geoInputHtml = cat.needsGeo
-      ? `<div class="file-box">モデル(.geo.json): <input type="file" accept=".json" onchange="handleGeoFile('${key}', ${idx}, this)">${geoStatus}</div>`
-      : ``;
-    const texLabel = cat.key === "cape" ? "マント/エリトラ画像(64x32 .png)" : "画像(.png)";
+    var geoInputHtml = cat.needsGeo
+      ? ('<div class="file-box">モデル(.geo.json): <input type="file" accept=".json,application/json" onchange="handleGeoFile(\'' + key + '\', ' + idx + ', this)">' + geoStatus + '</div>')
+      : "";
+    var texLabel = (cat.key === "cape") ? "マント/エリトラ画像(64x32 .png)" : "画像(.png)";
 
-    div.innerHTML = `
-      <span class="slot-num">#${num}</span>
-      <input type="text" value="${item.name}" placeholder="表示名" oninput="state['${key}'][${idx}].name = this.value; triggerAutoSave();">
-      ${geoInputHtml}
-      <div class="file-box">${texLabel}: <input type="file" accept=".png" onchange="handlePngFile('${key}', ${idx}, this)">${pngStatus}</div>
-      <button class="btn-del" onclick="removeSlot('${key}', ${idx})">削除</button>
-    `;
+    div.innerHTML =
+      '<span class="slot-num">#' + num + '</span>' +
+      '<input type="text" value="' + item.name + '" placeholder="表示名" oninput="updateSlotName(\'' + key + '\', ' + idx + ', this.value)">' +
+      geoInputHtml +
+      '<div class="file-box">' + texLabel + ': <input type="file" accept=".png,image/png" onchange="handlePngFile(\'' + key + '\', ' + idx + ', this)">' + pngStatus + '</div>' +
+      '<button type="button" class="btn-del" onclick="removeSlot(\'' + key + '\', ' + idx + ')">削除</button>';
     listEl.appendChild(div);
-  });
+  }
 
-  document.getElementById(`tab-${key}`).textContent = `${cat.label} (${state[key].length})`;
+  document.getElementById("tab-" + key).textContent = cat.label + " (" + state[key].length + ")";
 }
-// --- アドオン生成エンジン（前半：RP構築・マント・エリトラ） ---
-function uuid() {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-    const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+// --- アドオン生成エンジン（ES5完全互換版） ---
+function generateUUID() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    var r = Math.random() * 16 | 0;
+    var v = (c === 'x') ? r : (r & 0x3 | 0x8);
     return v.toString(16);
   });
 }
 
-const DUMMY_PNG_B64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==";
+var DUMMY_PNG_B64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==";
+
 function createDummyGeo(identifier) {
   return JSON.stringify({
     format_version: "1.12.0",
-    "minecraft:geometry": Array.of({
+    "minecraft:geometry": new Array({
       description: { identifier: identifier, texture_width: 64, texture_height: 64 },
-      bones: Array.of({ name: "body", pivot: Array.of(0, 0, 0) })
+      bones: new Array({ name: "body", pivot: new Array(0, 0, 0) })
     })
   }, null, 2);
 }
 
-async function generateAddon() {
-  const status = document.getElementById("status");
-  const totalCount = CATEGORIES.reduce((sum, cat) => sum + state[cat.key].length, 0);
+function generateAddon() {
+  var status = document.getElementById("status");
+  var totalCount = 0;
+  for (var c = 0; c !== CATEGORIES.length; c++) {
+    totalCount += state[CATEGORIES.slice(c, c + 1).pop().key].length;
+  }
 
   if (totalCount === 0) {
     status.textContent = "⚠️ 少なくとも1つの部位にスロットを追加してください（すべて0個のため生成できません）。";
@@ -528,47 +556,43 @@ async function generateAddon() {
   status.textContent = "生成中...";
 
   try {
-    const zip = new PureZip();
-    const addonName = document.getElementById("addonName").value || "My 4D Wardrobe";
-    const syncElytra = document.getElementById("syncElytra")?.checked ?? false;
+    var zip = createZipBuilder();
+    var addonName = document.getElementById("addonName").value || "My 4D Wardrobe";
+    var elytraEl = document.getElementById("syncElytra");
+    var syncElytra = elytraEl ? elytraEl.checked : false;
 
-    const rpPrefix = "4d_wardrobe_RP/";
-    const bpPrefix = "4d_wardrobe_BP/";
+    var rpPrefix = "4d_wardrobe_RP/";
+    var bpPrefix = "4d_wardrobe_BP/";
 
-    const rpHeaderUUID = uuid();
-    const bpHeaderUUID = uuid();
-    const ver100 = Array.of(1, 0, 0);
-    const engineVer = Array.of(1, 21, 50);
+    var rpHeaderUUID = generateUUID();
+    var bpHeaderUUID = generateUUID();
+    var ver100 = new Array(1, 0, 0);
+    var engineVer = new Array(1, 21, 50);
 
     zip.addText(rpPrefix + "manifest.json", JSON.stringify({
       format_version: 2,
       header: { name: addonName + " RP", description: "4D着せ替えリソースパック", uuid: rpHeaderUUID, version: ver100, min_engine_version: engineVer },
-      modules: Array.of({ type: "resources", uuid: uuid(), version: ver100 })
+      modules: new Array({ type: "resources", uuid: generateUUID(), version: ver100 })
     }, null, 2));
 
     zip.addText(bpPrefix + "manifest.json", JSON.stringify({
       format_version: 2,
       header: { name: addonName + " BP", description: "4D着せ替えビヘイビアパック", uuid: bpHeaderUUID, version: ver100, min_engine_version: engineVer },
-      modules: Array.of(
-        { type: "data", uuid: uuid(), version: ver100 },
-        { type: "script", language: "javascript", uuid: uuid(), entry: "scripts/main.js", version: ver100 }
+      modules: new Array(
+        { type: "data", uuid: generateUUID(), version: ver100 },
+        { type: "script", language: "javascript", uuid: generateUUID(), entry: "scripts/main.js", version: ver100 }
       ),
-      dependencies: Array.of(
+      dependencies: new Array(
         { uuid: rpHeaderUUID, version: ver100 },
         { module_name: "@minecraft/server", version: "1.17.0" },
         { module_name: "@minecraft/server-ui", version: "1.3.0" }
       )
     }, null, 2));
 
-    if (menuIconData && menuIconData.buffer) {
-      zip.addBuffer(rpPrefix + "textures/items/wardrobe_icon.png", menuIconData.buffer);
-      zip.addBuffer(rpPrefix + "pack_icon.png", menuIconData.buffer);
-      zip.addBuffer(bpPrefix + "pack_icon.png", menuIconData.buffer);
-    } else {
-      zip.addBase64(rpPrefix + "textures/items/wardrobe_icon.png", DUMMY_PNG_B64);
-      zip.addBase64(rpPrefix + "pack_icon.png", DUMMY_PNG_B64);
-      zip.addBase64(bpPrefix + "pack_icon.png", DUMMY_PNG_B64);
-    }
+    var iconB64 = (menuIconData && menuIconData.b64) ? menuIconData.b64 : DUMMY_PNG_B64;
+    zip.addBase64(rpPrefix + "textures/items/wardrobe_icon.png", iconB64);
+    zip.addBase64(rpPrefix + "pack_icon.png", iconB64);
+    zip.addBase64(bpPrefix + "pack_icon.png", iconB64);
 
     zip.addText(rpPrefix + "textures/item_texture.json", JSON.stringify({
       resource_pack_name: "4d_wardrobe_rp",
@@ -576,9 +600,9 @@ async function generateAddon() {
       texture_data: { wardrobe_icon: { textures: "textures/items/wardrobe_icon" } }
     }, null, 2));
 
-    const textures = { default: "textures/entity/steve", cape: "textures/entity/cape_invisible" };
-    const geometry = { default: "geometry.humanoid.custom", cape: "geometry.cape" };
-    const renderControllers = Array.of(
+    var textures = { default: "textures/entity/steve", cape: "textures/entity/cape_invisible" };
+    var geometry = { default: "geometry.humanoid.custom", cape: "geometry.cape" };
+    var renderControllers = new Array(
       { "controller.render.player.first_person": "variable.is_first_person" }
     );
 
@@ -588,31 +612,28 @@ async function generateAddon() {
       renderControllers.push({ "controller.render.player.third_person": "!variable.is_first_person && !query.is_spectator" });
     }
 
-    const bpProperties = {};
-    const scriptCategories = new Array();
+    var bpProperties = {};
+    var scriptCategories = new Array();
 
-    for (const cat of CATEGORIES) {
-      const items = state[cat.key];
-      const count = items.length;
+    for (var ci = 0; ci !== CATEGORIES.length; ci++) {
+      var cat = CATEGORIES.slice(ci, ci + 1).pop();
+      var items = state[cat.key];
+      var count = items.length;
       if (count === 0) continue;
 
-      bpProperties[cat.prop] = { type: "int", default: 0, range: Array.of(0, count), client_sync: true };
-      const itemNames = Array.of("0: " + cat.defaultZero);
+      bpProperties[cat.prop] = { type: "int", default: 0, range: new Array(0, count), client_sync: true };
+      var itemNames = new Array("0: " + cat.defaultZero);
 
       if (cat.key === "cape") {
-        const capeTexArray = Array.of("Texture.cape");
-        for (let i = 0; i !== count; i++) {
-          const num = i + 1;
-          const idKey = "cape_" + num;
+        var capeTexArray = new Array("Texture.cape");
+        for (var i = 0; i !== count; i++) {
+          var itemObj = items.slice(i, i + 1).pop();
+          var num = i + 1;
+          var idKey = "cape_" + num;
           textures[idKey] = "textures/skins/" + idKey;
           capeTexArray.push("Texture." + idKey);
-          itemNames.push(num + ": " + items[i].name);
-
-          if (items[i].pngBuffer) {
-            zip.addBuffer(rpPrefix + "textures/skins/" + idKey + ".png", items[i].pngBuffer);
-          } else {
-            zip.addBase64(rpPrefix + "textures/skins/" + idKey + ".png", DUMMY_PNG_B64);
-          }
+          itemNames.push(num + ": " + itemObj.name);
+          zip.addBase64(rpPrefix + "textures/skins/" + idKey + ".png", itemObj.pngB64 || DUMMY_PNG_B64);
         }
 
         renderControllers.push({ "controller.render.4d_cape": "!variable.is_first_person && !query.is_spectator && query.property('custom:cape_id') > 0" });
@@ -622,23 +643,23 @@ async function generateAddon() {
             "controller.render.4d_cape": {
               arrays: { textures: { "Array.capes": capeTexArray } },
               geometry: "Geometry.cape",
-              materials: Array.of({ "*": "Material.cape" }),
-              textures: Array.of("Array.capes[query.property('custom:cape_id')]")
+              materials: new Array({ "*": "Material.cape" }),
+              textures: new Array("Array.capes[query.property('custom:cape_id')]")
             }
           }
         }, null, 2));
 
         if (syncElytra) {
-          const elytraTextures = {
+          var elytraTextures = {
             default: "textures/models/armor/elytra",
             enchanted: "textures/misc/enchanted_item_glint"
           };
-          const elytraTexArray = Array.of("Texture.default");
-          for (let i = 0; i !== count; i++) {
-            const num = i + 1;
-            const idKey = "cape_" + num;
-            elytraTextures[idKey] = "textures/skins/" + idKey;
-            elytraTexArray.push("Texture." + idKey);
+          var elytraTexArray = new Array("Texture.default");
+          for (var ei = 0; ei !== count; ei++) {
+            var eNum = ei + 1;
+            var eKey = "cape_" + eNum;
+            elytraTextures[eKey] = "textures/skins/" + eKey;
+            elytraTexArray.push("Texture." + eKey);
           }
 
           zip.addText(rpPrefix + "attachables/elytra.json", JSON.stringify({
@@ -651,7 +672,7 @@ async function generateAddon() {
                 geometry: { default: "geometry.elytra" },
                 scripts: {
                   parent_setup: "variable.chest_layer_visible = 0.0;",
-                  animate: Array.of("default_controller")
+                  animate: new Array("default_controller")
                 },
                 animations: {
                   default_controller: "controller.animation.elytra.default",
@@ -660,7 +681,7 @@ async function generateAddon() {
                   sneaking: "animation.elytra.sneaking",
                   swimming: "animation.elytra.swimming"
                 },
-                render_controllers: Array.of("controller.render.custom_elytra")
+                render_controllers: new Array("controller.render.custom_elytra")
               }
             }
           }, null, 2));
@@ -671,8 +692,8 @@ async function generateAddon() {
               "controller.render.custom_elytra": {
                 arrays: { textures: { "Array.elytras": elytraTexArray } },
                 geometry: "Geometry.default",
-                materials: Array.of({ "*": "variable.is_enchanted ? Material.enchanted : Material.default" }),
-                textures: Array.of("Array.elytras[query.property('custom:cape_id')]", "Texture.enchanted")
+                materials: new Array({ "*": "variable.is_enchanted ? Material.enchanted : Material.default" }),
+                textures: new Array("Array.elytras[query.property('custom:cape_id')]", "Texture.enchanted")
               }
             }
           }, null, 2));
@@ -681,70 +702,71 @@ async function generateAddon() {
         scriptCategories.push({ label: cat.label, prop: cat.prop, score: cat.score, items: itemNames, max: count });
         continue;
       }
-      const geoArray = Array.of(cat.key === "skin" ? "Geometry.default" : "Geometry." + cat.key + "_1");
-      const texArray = Array.of(cat.key === "skin" ? "Texture.default" : "Texture." + cat.key + "_1");
+      var geoArray = new Array(cat.key === "skin" ? "Geometry.default" : "Geometry." + cat.key + "_1");
+      var texArray = new Array(cat.key === "skin" ? "Texture.default" : "Texture." + cat.key + "_1");
 
-      for (let i = 0; i !== count; i++) {
-        const num = i + 1;
-        const idKey = cat.key + "_" + num;
-        const geoId = cat.geoPrefix + num;
-        textures[idKey] = "textures/skins/" + idKey;
-        geometry[idKey] = geoId;
-        geoArray.push("Geometry." + idKey);
-        texArray.push("Texture." + idKey);
-        itemNames.push(num + ": " + items[i].name);
+      for (var si = 0; si !== count; si++) {
+        var sItem = items.slice(si, si + 1).pop();
+        var sNum = si + 1;
+        var sIdKey = cat.key + "_" + sNum;
+        var geoId = cat.geoPrefix + sNum;
+        textures[sIdKey] = "textures/skins/" + sIdKey;
+        geometry[sIdKey] = geoId;
+        geoArray.push("Geometry." + sIdKey);
+        texArray.push("Texture." + sIdKey);
+        itemNames.push(sNum + ": " + sItem.name);
 
-        if (items[i].geoText) {
+        if (sItem.geoText) {
           try {
-            const parsed = JSON.parse(items[i].geoText);
-            if (parsed["minecraft:geometry"] && parsed["minecraft:geometry"][0]?.description) {
-              parsed["minecraft:geometry"][0].description.identifier = geoId;
+            var parsed = JSON.parse(sItem.geoText);
+            if (parsed["minecraft:geometry"] && parsed["minecraft:geometry"].length > 0 && parsed["minecraft:geometry"].slice(0, 1).pop().description) {
+              parsed["minecraft:geometry"].slice(0, 1).pop().description.identifier = geoId;
             } else {
-              for (const k of Object.keys(parsed)) {
-                if (k.startsWith("geometry.")) {
-                  parsed[geoId] = parsed[k];
-                  delete parsed[k];
+              var keys = Object.keys(parsed);
+              for (var ki = 0; ki !== keys.length; ki++) {
+                var kName = keys.slice(ki, ki + 1).pop();
+                if (kName.indexOf("geometry.") === 0) {
+                  parsed[geoId] = parsed[kName];
+                  delete parsed[kName];
                   break;
                 }
               }
             }
-            zip.addText(rpPrefix + "models/entity/" + idKey + ".geo.json", JSON.stringify(parsed, null, 2));
+            zip.addText(rpPrefix + "models/entity/" + sIdKey + ".geo.json", JSON.stringify(parsed, null, 2));
           } catch (e) {
-            zip.addText(rpPrefix + "models/entity/" + idKey + ".geo.json", items[i].geoText);
+            zip.addText(rpPrefix + "models/entity/" + sIdKey + ".geo.json", sItem.geoText);
           }
         } else {
-          zip.addText(rpPrefix + "models/entity/" + idKey + ".geo.json", createDummyGeo(geoId));
+          zip.addText(rpPrefix + "models/entity/" + sIdKey + ".geo.json", createDummyGeo(geoId));
         }
 
-        if (items[i].pngBuffer) {
-          zip.addBuffer(rpPrefix + "textures/skins/" + idKey + ".png", items[i].pngBuffer);
-        } else {
-          zip.addBase64(rpPrefix + "textures/skins/" + idKey + ".png", DUMMY_PNG_B64);
-        }
+        zip.addBase64(rpPrefix + "textures/skins/" + sIdKey + ".png", sItem.pngB64 || DUMMY_PNG_B64);
       }
 
-      const ctrlName = "controller.render.4d_" + cat.key;
+      var ctrlName = "controller.render.4d_" + cat.key;
       if (cat.key !== "skin") {
-        renderControllers.push({ [ctrlName]: "!variable.is_first_person && !query.is_spectator && query.property('" + cat.prop + "') > 0" });
+        var rcObj = {};
+        rcObj[ctrlName] = "!variable.is_first_person && !query.is_spectator && query.property('" + cat.prop + "') > 0";
+        renderControllers.push(rcObj);
       }
+
+      var rcDef = {};
+      rcDef[ctrlName] = {
+        arrays: {
+          geometries: { "Array.geos": geoArray },
+          textures: { "Array.texs": texArray }
+        },
+        geometry: "Array.geos[query.property('" + cat.prop + "')]",
+        materials: new Array({ "*": "Material.default" }),
+        textures: new Array("Array.texs[query.property('" + cat.prop + "')]")
+      };
       zip.addText(rpPrefix + "render_controllers/4d_" + cat.key + ".render_controllers.json", JSON.stringify({
         format_version: "1.10.0",
-        render_controllers: {
-          [ctrlName]: {
-            arrays: {
-              geometries: { "Array.geos": geoArray },
-              textures: { "Array.texs": texArray }
-            },
-            geometry: "Array.geos[query.property('" + cat.prop + "')]",
-            materials: Array.of({ "*": "Material.default" }),
-            textures: Array.of("Array.texs[query.property('" + cat.prop + "')]")
-          }
-        }
+        render_controllers: rcDef
       }, null, 2));
 
       scriptCategories.push({ label: cat.label, prop: cat.prop, score: cat.score, items: itemNames, max: count });
     }
-
     zip.addText(rpPrefix + "entity/player.entity.json", JSON.stringify({
       format_version: "1.10.0",
       "minecraft:client_entity": {
@@ -755,8 +777,8 @@ async function generateAddon() {
           geometry: geometry,
           scripts: {
             scale: "0.9375",
-            initialize: Array.of("variable.is_holding_right = 0.0;", "variable.is_blinking = 0.0;", "variable.last_blink_time = 0.0;", "variable.hand_bob = 0.0;"),
-            pre_animation: Array.of(
+            initialize: new Array("variable.is_holding_right = 0.0;", "variable.is_blinking = 0.0;", "variable.last_blink_time = 0.0;", "variable.hand_bob = 0.0;"),
+            pre_animation: new Array(
               "variable.helmet_layer_visible = 1.0;", "variable.leg_layer_visible = 1.0;", "variable.boot_layer_visible = 1.0;", "variable.chest_layer_visible = 1.0;",
               "variable.attack_body_rot_y = Math.sin(360*Math.sqrt(variable.attack_time)) * 5.0;",
               "variable.tcos0 = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
@@ -765,7 +787,7 @@ async function generateAddon() {
               "variable.map_angle = math.clamp(1 - variable.player_x_rotation / 45.1, 0.0, 1.0);",
               "variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;"
             ),
-            animate: Array.of("root")
+            animate: new Array("root")
           },
           animations: {
             root: "controller.animation.player.root", base_controller: "controller.animation.player.base", hudplayer: "controller.animation.player.hudplayer",
@@ -798,6 +820,7 @@ async function generateAddon() {
         }
       }
     }, null, 2));
+
     zip.addText(bpPrefix + "items/wardrobe_menu.json", JSON.stringify({
       format_version: "1.21.50",
       "minecraft:item": {
@@ -811,13 +834,13 @@ async function generateAddon() {
       "minecraft:entity": {
         description: { identifier: "minecraft:player", is_spawnable: false, is_summonable: false, is_experimental: false, properties: bpProperties },
         components: {
-          "minecraft:type_family": { family: Array.of("player") },
+          "minecraft:type_family": { family: new Array("player") },
           "minecraft:is_hidden_when_invisible": {},
           "minecraft:loot": { table: "loot_tables/empty.json" },
           "minecraft:collision_box": { width: 0.6, height: 1.8 },
           "minecraft:can_climb": {},
           "minecraft:movement": { value: 0.1 },
-          "minecraft:hurt_on_condition": { damage_conditions: Array.of({ filters: { test: "in_lava", subject: "self", operator: "==", value: true }, cause: "lava", damage_per_tick: 4 }) },
+          "minecraft:hurt_on_condition": { damage_conditions: new Array({ filters: { test: "in_lava", subject: "self", operator: "==", value: true }, cause: "lava", damage_per_tick: 4 }) },
           "minecraft:attack": { damage: 1 },
           "minecraft:saturation": { value: 20, max: 20 },
           "minecraft:exhaustion": { value: 0, max: 20 },
@@ -829,10 +852,10 @@ async function generateAddon() {
           "minecraft:pushable": { is_pushable: false, is_pushable_by_piston: true },
           "minecraft:insomnia": { days_until_insomnia: 3 },
           "minecraft:rideable": {
-            seat_count: 2, family_types: Array.of("parrot_tame"), pull_in_entities: true,
-            seats: Array.of(
-              { position: Array.of(0.4, -0.2, -0.1), min_rider_count: 0, max_rider_count: 0, lock_rider_rotation: 0 },
-              { position: Array.of(-0.4, -0.2, -0.1), min_rider_count: 1, max_rider_count: 2, lock_rider_rotation: 0 }
+            seat_count: 2, family_types: new Array("parrot_tame"), pull_in_entities: true,
+            seats: new Array(
+              { position: new Array(0.4, -0.2, -0.1), min_rider_count: 0, max_rider_count: 0, lock_rider_rotation: 0 },
+              { position: new Array(-0.4, -0.2, -0.1), min_rider_count: 1, max_rider_count: 2, lock_rider_rotation: 0 }
             )
           },
           "minecraft:conditional_bandwidth_optimization": {},
@@ -841,13 +864,19 @@ async function generateAddon() {
       }
     }, null, 2));
 
-    const hasAccessories = scriptCategories.some(c => c.prop !== "custom:skin_id");
-    const resetButtonCode = hasAccessories ? '  form.button("§c装飾・マントをすべて外す");\n' : '';
-    const resetActionCode = hasAccessories
+    var hasAccessories = false;
+    for (var hi = 0; hi !== scriptCategories.length; hi++) {
+      if (scriptCategories.slice(hi, hi + 1).pop().prop !== "custom:skin_id") {
+        hasAccessories = true;
+        break;
+      }
+    }
+    var resetButtonCode = hasAccessories ? '  form.button("§c装飾・マントをすべて外す");\n' : '';
+    var resetActionCode = hasAccessories
       ? '    } else {\n      for (const cat of CATEGORIES) {\n        if (cat.prop !== "custom:skin_id") applySelection(player, cat, 0);\n      }\n      player.sendMessage("§e装飾・マントをすべて外しました");\n'
       : '';
 
-    const mainJsLines = Array.of(
+    var mainJsLines = new Array(
       'import { world, system } from "@minecraft/server";',
       'import { ActionFormData } from "@minecraft/server-ui";',
       '',
@@ -917,11 +946,15 @@ async function generateAddon() {
 
     zip.addText(bpPrefix + "scripts/main.js", mainJsLines.join("\n"));
 
-    const blob = zip.buildBlob();
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    var blob = zip.buildBlob();
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
     a.download = "4d_wardrobe.mcaddon";
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
     status.textContent = "完了！ 4d_wardrobe.mcaddon をダウンロードしました。";
   } catch (err) {
     status.textContent = "エラーが発生しました: " + err.message;
