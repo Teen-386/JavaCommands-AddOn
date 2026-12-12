@@ -502,8 +502,8 @@ function dlFullAddon() {
           names.push(num + ": " + list[i].name);
           addPng(rp + "textures/skins/" + k + ".png", list[i].pngB64 || dummy);
         }
-        rcs.push({ "controller.render.4d_cape": "!variable.is_first_person && !query.is_spectator && query.property('custom:cape_id') > 0" });
-        addTxt(rp + "render_controllers/4d_cape.render_controllers.json", makeRc("controller.render.4d_cape", "custom:cape_id", null, cTex, "Material.cape"));
+        rcs.push({ "controller.render.4d_cape": "!variable.is_first_person && !query.is_spectator && !query.is_wearing_elytra && query.property('custom:cape_id') > 0" });
+        addTxt(rp + "render_controllers/4d_cape.render_controllers.json", makeRc("controller.render.4d_cape", "custom:cape_id", null, cTex, "Material.default"));
 
         var syncEl = document.getElementById("syncElytra");
         if (syncEl && syncEl.checked) {
@@ -609,10 +609,13 @@ function dlFullAddon() {
               "variable.map_angle = math.clamp(1 - variable.player_x_rotation / 45.1, 0.0, 1.0);",
               "variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;"
             ),
-            "animate": new Array("root")
+            "animate": new Array(
+              "root",
+              { "cape": "query.property('custom:cape_id') > 0 && !query.is_wearing_elytra" }
+            )
           },
           "animations": {
-            "root": "controller.animation.player.root",
+            "root": "controller.animation.player.root",            
             "base_controller": "controller.animation.player.base",
             "hudplayer": "controller.animation.player.hudplayer",
             "humanoid_base_pose": "animation.humanoid.base_pose",
