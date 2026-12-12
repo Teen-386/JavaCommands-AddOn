@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MCBE 4D Wardrobe Studio v1.2.0</title>
+<title>MCBE 4D Wardrobe Studio v1.2.1</title>
 <style>
   * { box-sizing: border-box; font-family: sans-serif; }
   body { background: #1e1e24; color: #fff; margin: 0; padding: 14px; }
@@ -36,7 +36,7 @@
     <button type="button" onclick="delProj()" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:4px;font-weight:bold;font-size:0.8rem;cursor:pointer;">削除</button>
     <button type="button" onclick="resetProj()" style="background:#64748b;color:#fff;border:none;padding:6px 10px;border-radius:4px;font-weight:bold;font-size:0.8rem;margin-left:auto;cursor:pointer;">全リセット</button>
   </div>
-  <h2>MCBE 4D Wardrobe Studio <span style="font-size:0.78rem;background:#142e20;color:#4ade80;padding:2px 8px;border-radius:4px;border:1px solid #4ade8055;">v1.2.0</span></h2>
+  <h2>MCBE 4D Wardrobe Studio <span style="font-size:0.78rem;background:#142e20;color:#4ade80;padding:2px 8px;border-radius:4px;border:1px solid #4ade8055;">v1.2.1</span></h2>
   <div style="background:#1e1e26;padding:10px;border-radius:6px;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;">
     <div style="flex:1;min-width:160px;">
       <div style="font-size:0.78rem;color:#aaa;margin-bottom:4px;">パック名（RP / BP 共通）</div>
@@ -502,7 +502,7 @@ function dlFullAddon() {
             bones: new Array(
               { name: "body", pivot: new Array(0, 24, 0) },
               {
-                name: "cape", parent: "body", pivot: new Array(0, 24, 2), rotation: new Array(0, 180, 0),
+                name: "custom_cape", parent: "body", pivot: new Array(0, 24, 2), rotation: new Array(10, 0, 0),
                 cubes: new Array({ origin: new Array(-5, 8, 2), size: new Array(10, 16, 1), uv: new Array(0, 0) })
               }
             )
@@ -517,7 +517,7 @@ function dlFullAddon() {
           names.push(num + ": " + list[i].name);
           addPng(rp + "textures/skins/" + k + ".png", list[i].pngB64 || dummy);
         }
-        rcs.push({ "controller.render.4d_cape": "!variable.is_first_person && !query.is_spectator && !query.is_wearing_elytra && query.property('custom:cape_id') > 0" });
+        rcs.push({ "controller.render.4d_cape": "!variable.is_first_person && !query.is_spectator && query.armor_texture_slot(1) != 5 && query.property('custom:cape_id') > 0" });
         addTxt(rp + "render_controllers/4d_cape.render_controllers.json", makeRc("controller.render.4d_cape", "custom:cape_id", null, cTex, "Material.default"));
 
         var syncEl = document.getElementById("syncElytra");
@@ -624,10 +624,7 @@ function dlFullAddon() {
               "variable.map_angle = math.clamp(1 - variable.player_x_rotation / 45.1, 0.0, 1.0);",
               "variable.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;"
             ),
-            "animate": new Array(
-              "root",
-              { "cape": "query.property('custom:cape_id') > 0 && !query.is_wearing_elytra" }
-            )
+            "animate": new Array("root")
           },
           "animations": {
             "root": "controller.animation.player.root",            
